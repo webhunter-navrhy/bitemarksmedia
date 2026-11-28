@@ -739,7 +739,12 @@
     ]
    ],
    "partners_label": "Exhibitors and partners include",
-   "partners": "OMNIPOL Group, PBS, Police of the Czech Republic, Fire and Rescue Service of the Czech Republic, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, University of Defence, Brno University of Technology, Czech Technical University in Prague, ESA Technology Broker, Forbes and more."
+   "partners": "OMNIPOL Group, PBS, Police of the Czech Republic, Fire and Rescue Service of the Czech Republic, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, University of Defence, Brno University of Technology, Czech Technical University in Prague, ESA Technology Broker, Forbes and more.",
+   "alts": [
+    "",
+    "",
+    ""
+   ]
   },
   {
    "slug": "hasobeh",

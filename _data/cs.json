@@ -712,8 +712,16 @@
    ],
    "partners_label": "Vystavovatelé a partneři",
    "partners": "Armáda ČR, Policie ČR, HZS ČR, Vojenské Policie, Vězeňská služba, Omnipol Group, PBS, Česká zbrojovka, Aero Vodochody, U&C UAS, Moravský letecký klastr, Univerzita obrany, VUT, Daniel Arms a další",
-   "gallery": [],
-   "alts": []
+   "gallery": [
+    "u-2026-11-aero-lbkn8s",
+    "asd-002",
+    "asd-026"
+   ],
+   "alts": [
+    "",
+    "",
+    ""
+   ]
   },
   {
    "slug": "hasobeh",
