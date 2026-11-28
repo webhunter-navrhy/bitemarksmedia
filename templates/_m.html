@@ -53,7 +53,7 @@
 {%- macro svc_card(s) -%}
 {%- set k = svc_img(s) -%}
 <a class="svc" href="{{ href('sluzby/' ~ s.slug ~ '/') }}">
-  <span class="svc-img{% if not k.startswith('r-') %} bw{% endif %}">{{ pic(k, '', '(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw') }}</span>
+  <span class="svc-img">{{ pic(k, '', '(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw') }}</span>
   <span class="svc-name" lang="en">{{ s.name }}</span>
   <span class="svc-short">{{ s.short }}</span>
   <span class="svc-go">{{ arrow() }}</span>

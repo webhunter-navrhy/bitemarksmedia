@@ -3,7 +3,7 @@
 {% block title %}{{ s.name }} — {{ s.h1 }} | Bite Marks Media{% endblock %}
 {% block description %}{{ s.lead[:155] }}{% endblock %}
 {% block main %}
-{{ m.page_hero(s.name, s.h1, s.lead, [('sluzby/', ui.nav[0][1]), ('', s.name)], side=svc_img(s), side_tone=('' if svc_img(s).startswith('r-') else 'bw')) }}
+{{ m.page_hero(s.name, s.h1, s.lead, [('sluzby/', ui.nav[0][1]), ('', s.name)], side=svc_img(s), side_tone='') }}
 
 <section class="sec" aria-labelledby="h-items">
   <div class="wrap split">

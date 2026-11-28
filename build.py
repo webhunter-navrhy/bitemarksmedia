@@ -168,6 +168,7 @@ def load_data():
             en[key] = merged
         en["about"]["office_imgs"] = cz["about"].get("office_imgs", en["about"].get("office_imgs"))
         en["home"]["phil_img"] = cz["home"].get("phil_img", "")
+        en["services_page"]["img"] = cz["services_page"].get("img", "")
     return common, cz, en
 
 

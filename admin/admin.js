@@ -589,11 +589,12 @@ function vSluzby() {
   view('Služby', 'Šest disciplín, každá má vlastní stránku. Upravujete jejich texty a fotku (na kartě na úvodní stránce, v seznamu služeb a vedle nadpisu stránky disciplíny).',
     langBar(),
     fList(T().services, { title: (s) => s.name, sub: (s) => s.short, noSort: true, noDelete: true, thumb: (s) => czOf(s).img,
-      body: (s, b, r) => b.append(EN() ? note('Fotka se mění v české verzi a platí pro oba jazyky.') : fImg(s, 'img', 'Fotka disciplíny', { name: s.slug, on: r, hint: 'Na úvodní stránce je černobílá a po najetí myší se zbarví.' }),
+      body: (s, b, r) => b.append(EN() ? note('Fotka se mění v české verzi a platí pro oba jazyky.') : fImg(s, 'img', 'Fotka disciplíny', { name: s.slug, on: r, hint: 'Ukáže se barevně na kartě na úvodní stránce, v seznamu služeb i vedle nadpisu disciplíny.' }),
         fText(s, 'short', 'Krátký popis (na kartě)', { multi: true, rows: 3, on: r }), fText(s, 'h1', 'Nadpis stránky disciplíny'), fText(s, 'lead', 'Úvodní text', { multi: true, rows: 4 }),
         fPairs(s.items, 'Co přesně děláme', [['Nadpis', false], ['Text', true]], { add: 'Přidat bod' })) }),
     card('Obory, kterým rozumíme', 'Číslovaný seznam na stránce Co děláme.', ...fields(P, [['areas_kicker', 'Nadpis']]), fPairs(P.areas, null, [['Obor', false], ['Popis', true]], { add: 'Přidat obor' })),
-    card('Úvod stránky Co děláme', null, ...fields(P, [['kicker', 'Štítek'], ['h1', 'Nadpis'], ['lead', 'Text', 'm']])));
+    card('Úvod stránky Co děláme', null, ...fields(P, [['kicker', 'Štítek'], ['h1', 'Nadpis'], ['lead', 'Text', 'm']]),
+      EN() ? note('Fotka se mění v české verzi a platí pro oba jazyky.') : fImg(S.D.cs.services_page, 'img', 'Velká fotka pod nadpisem', { name: 'co-delame', hint: 'Široká fotka přes celou šířku stránky Co děláme. Ideálně na šířku.' })));
 }
 
 /* ---------------------------------------------------------------- built by */
