@@ -114,7 +114,7 @@ SERVICE_COLLAGE = {
 
 
 UPLOAD = re.compile(r"^img/uploads/[\w./-]+\.(webp|jpe?g|png)$")
-SHARED = {"work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "url"),
+SHARED = {"work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "logo_img", "tile", "url"),
           "services": ("img", "work")}
 
 
@@ -167,6 +167,7 @@ def load_data():
                 merged.append(m)
             en[key] = merged
         en["about"]["office_imgs"] = cz["about"].get("office_imgs", en["about"].get("office_imgs"))
+        en["home"]["phil_img"] = cz["home"].get("phil_img", "")
     return common, cz, en
 
 
@@ -265,6 +266,31 @@ def venture_svg(path: Path) -> str:
     return f'<svg viewBox="{" ".join(f"{n:g}" for n in vb)}" aria-hidden="true">{body}</svg>'
 
 
+def venture_logo_upload(key: str, slug: str) -> str:
+    """logo nového projektu Built by z administrace -> silueta (logo_mono) jako CSS maska v barvě textu"""
+    src = IMAGES.get(key, (None,))[0] if key else None
+    if not src or not Path(src).exists():
+        return ""
+    raw = Path(src).read_bytes()
+    c = CACHE / "vlogo" / f"{h(raw)}.png"; cj = c.with_suffix(".json")
+    if not c.exists() or not cj.exists():
+        import sys; sys.path.insert(0, str(ROOT / "tools"))
+        import logo_mono
+        c.parent.mkdir(parents=True, exist_ok=True)
+        logo_mono.OUT = c.parent
+        try:
+            cj.write_text(json.dumps(logo_mono.process(Path(src), c.stem)))
+        except Exception as e:
+            print("logo projektu přeskočeno:", slug, e)
+            return ""
+    m = json.loads(cj.read_text())
+    d = DIST / "img" / "v"; d.mkdir(parents=True, exist_ok=True)
+    shutil.copy(c, d / f"{slug}.png")
+    u = f"{BASE}img/v/{slug}.png?v={h(c.read_bytes())}"
+    return (f'<i class="vmask" aria-hidden="true" style="aspect-ratio:{m["w"]}/{m["h"]};'
+            f'-webkit-mask-image:url({u});mask-image:url({u})"></i>')
+
+
 def acc(text: str) -> Markup:
     """*x* -> <em>x</em> (jemné zvýraznění barvou), jinak čistý text"""
     t = str(text)
@@ -296,6 +322,15 @@ def main():
     LOGO = (A / "bmm-logo.svg").read_text()
     PARTNERS = build_partners()
     VLOGO = {k: venture_svg(A / f"{k}.svg") for k in ("asd", "dtp", "gryfix", "haso")}
+    # nové projekty z administrace: nahrané logo (silueta) nebo název písmem
+    for L in (CZ, EN or {}):
+        for v in L.get("ventures", []):
+            if v.get("logo") in VLOGO:
+                continue
+            key = "x-" + v["slug"]
+            if key not in VLOGO:
+                VLOGO[key] = venture_logo_upload(v.get("logo_img") or "", v["slug"]) or f'<span class="vname">{escape(v.get("name") or "")}</span>'
+            v["logo"] = key
     files = {}
     for f in ("style.css", "app.js", "uvod.css", "uvod.js"):
         b = (ROOT / f).read_bytes(); (DIST / f).write_bytes(b); files[f] = h(b)
@@ -316,7 +351,8 @@ def main():
             alt_pre = "en/" if pre == "" else ""
             ctx = dict(t=t, ui=t["ui"], c=c, base=BASE, pre=pre, path=path, site_url=SITE_URL, IMG=IMG, VIDEO=VIDEO,
                        LOGOS=LOGOS, LOGO=LOGO, VLOGO=VLOGO, V=files, pages_v=pages_v, has_en=bool(EN),
-                       alt_url=f"{BASE}{alt_pre}{path + '/' if path else ''}", SERVICE_MEDIA=SERVICE_MEDIA, SERVICE_COLLAGE=SERVICE_COLLAGE, SERVICE_IMG=SERVICE_IMG, PARTNERS=PARTNERS)
+                       alt_url=f"{BASE}{alt_pre}{path + '/' if path else ''}", SERVICE_MEDIA=SERVICE_MEDIA, SERVICE_COLLAGE=SERVICE_COLLAGE, SERVICE_IMG=SERVICE_IMG, PARTNERS=PARTNERS,
+                       NAV=dict(t["ui"]["nav"]), svc_img=lambda s: s.get("img") if s.get("img") in IMG else SERVICE_IMG[s["slug"]])
             ctx.update(kw)
             html = env.get_template(tpl).render(**ctx)
             if t["lang"] == "cs":
@@ -342,6 +378,7 @@ def main():
         for i, v in enumerate(VV):
             page("venture.html", f"built-by/{v['slug']}", v=v, nxt=VV[(i + 1) % len(VV)])
         page("journal.html", "journal")
+        page("partners.html", "spolupracujeme")
         page("about.html", "o-nas")
         page("contact.html", "kontakt")
     # administrace (cache busting jako na webu) + knihovna fotek pro výběr + verze pro hlídání zveřejnění
@@ -352,7 +389,7 @@ def main():
         ix = DIST / "admin" / "index.html"
         ix.write_text(ix.read_text().replace("__V_ACSS__", h((adm / "admin.css").read_bytes())).replace("__V_AJS__", h((adm / "admin.js").read_bytes())))
         lib = [{"k": k, "src": f"img/{k}-{v['w'][0]}.webp?v={v['v']}"} for k, v in IMG.items()
-               if not k.startswith(("r-", "aero-poster", "p-", "cover-", "u-")) and k not in ("asd-web",)]
+               if not k.startswith(("aero-poster", "p-", "cover-", "u-")) and k not in ("asd-web",)]
         lib = [{"k": k, "src": f"img/{k}-{v['w'][0]}.webp?v={v['v']}"} for k, v in IMG.items() if k.startswith("u-")] + lib
         (DIST / "admin" / "images.json").write_text(json.dumps(lib, ensure_ascii=False))
     up = ROOT / "img" / "uploads"

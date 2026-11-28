@@ -24,6 +24,10 @@
     "Journal"
    ],
    [
+    "spolupracujeme",
+    "Spolupracujeme s"
+   ],
+   [
     "o-nas",
     "O nás"
    ]
@@ -118,7 +122,8 @@
   "card_hint": "Klikněte a otočte",
   "journal_kicker": "Bite Marks Journal",
   "journal_title": "Média, která sami vydáváme.",
-  "trust_kicker": "Trusted by"
+  "trust_kicker": "Trusted by",
+  "phil_img": "r-suede-p"
  },
  "services_page": {
   "title": "Co děláme — Bite Marks Media",
@@ -162,7 +167,7 @@
   {
    "slug": "editorials",
    "name": "Editorials",
-   "img": "svc-editorials",
+   "img": "r-covers-p",
    "h1": "Prémiové přílohy a obsah, který se čte.",
    "short": "Employer brandingové a byznysové přílohy v prémiových magazínech.",
    "lead": "Pravidelné employer brandingové a byznysové přílohy v prémiových magazínech. Témata, rozhovory i grafiku připravíme my a hotové vydání doručíme na konference, veletrhy, univerzity a všude tam, kde je vaše publikum.",
@@ -192,7 +197,7 @@
   {
    "slug": "campaigns",
    "name": "Campaigns",
-   "img": "svc-campaigns",
+   "img": "aero-1",
    "h1": "Kampaně, které propojí online i offline.",
    "short": "Spolupráce ve formě online článků a komunikace na sociálních sítích. Krátkodobé i dlouhodobé custom mediální a marketingové kampaně.",
    "lead": "Připravíme koncept, vizuály, tisk, outdoor i video, spustíme je a vyhodnotíme. Klienti u nás oceňují rychlost u ADHOC akcí i dlouhodobý plán s pestrou paletou kanálů.",
@@ -218,7 +223,7 @@
   {
    "slug": "strategies",
    "name": "Strategies",
-   "img": "svc-strategies",
+   "img": "akom",
    "h1": "Nadhled, road mapa a jasný plán.",
    "short": "Pravidelné marketingové konzultace, tvorba mediálního plánu, tvorba kampaní, tvorba brand identity značky.",
    "lead": "Nastavit komunikaci se správným mixem, nápadem a dopadem není vždy tak snadné, jak se zdá. Podáme pomocnou ruku, připravíme road mapu a pohlídáme, aby značka zůstala sama sebou.",
@@ -248,7 +253,7 @@
   {
    "slug": "events",
    "name": "Events",
-   "img": "svc-events",
+   "img": "konf",
    "h1": "Eventy, které zanechají stopu.",
    "short": "Pořádáme vlastní akce a veletrhy, ale také pomáháme našim klientům vytvořit akce, které zanechají stopu. Od teambuildingů a konferencí po velké projekty.",
    "lead": "Firemní, partnerské a zákaznické akce, studentské eventy, dny otevřených dveří, press eventy i výročí. Není nic lepšího než komunikace face to face, eye to eye.",
@@ -278,7 +283,7 @@
   {
    "slug": "media",
    "name": "Media",
-   "img": "svc-media",
+   "img": "r-cars-p",
    "h1": "Média, sítě a obsah, který mluví za vás.",
    "short": "Vedeme vlastní online magazín s tím nejnovějším ze světa byznysu, kariéry a inovací. Přizpůsobený pro SEO i GEO vyhledávače.",
    "lead": "Vydáváme vlastní magazín bitemarks.cz. Články pro něj i pro partnerské weby připravujeme s ohledem na SEO i GEO, aby je našly vyhledávače i AI, a jejich dosah posilujeme přes LinkedIn a Meta.",
@@ -312,7 +317,7 @@
   {
    "slug": "experiences",
    "name": "Experiences",
-   "img": "svc-experiences",
+   "img": "merch-6",
    "h1": "Každá značka promlouvá i svou prezentací v reálném světě.",
    "short": "Pomůžeme vám vytvořit zážitek. Pro vaše zaměstnance, obchodní partnery, nebo potenciální zaměstnance. Máme zkušenosti s organizací veletrhů, odborných konferencí i zážitkovými teambuildingy.",
    "lead": "Ať už plánujete otevřít novou pobočku, přivítat nováčky ve firmě, uspořádat velký či malý event jsme tu pro vás. Zajistíme kompletní koordinaci a realizaci, od programu, místa, cateringu, výzdoby, po mediální propagaci a tvorbu merchandise.",
@@ -723,7 +728,8 @@
     "",
     "",
     ""
-   ]
+   ],
+   "tile": "asd-spark"
   },
   {
    "slug": "gryfix",
@@ -761,7 +767,8 @@
     ]
    ],
    "gallery": [],
-   "alts": []
+   "alts": [],
+   "tile": ""
   },
   {
    "slug": "hasobeh",
@@ -817,7 +824,8 @@
     "Běžkyně na trati s hradem Karlštejn v pozadí",
     "Tiskoviny, startovní čísla a medaile Hasoběhu",
     "Medaile Hasoběhu"
-   ]
+   ],
+   "tile": "haso-run"
   },
   {
    "slug": "drzime-ti-palce",
@@ -860,7 +868,8 @@
     "zakladatelka"
    ],
    "gallery": [],
-   "alts": []
+   "alts": [],
+   "tile": ""
   }
  ],
  "journal_page": {
@@ -1055,9 +1064,34 @@
     "Svaz personalistů ČR"
    ]
   ],
-  "partners_kicker": "Partneři",
-  "partners_title": "Značky, se kterými *tvoříme.*",
-  "partners_lead": "Klienti, pro které připravujeme kampaně, přílohy a obsah, a partneři, se kterými stavíme vlastní projekty, jako je ASD Fest.",
+  "clients_kicker": "Důvěřují nám",
+  "office_kicker": "Kde nás najdete",
+  "office_title": "Náměstí Republiky 7, *v srdci Prahy.*",
+  "office_lead": "Pracujeme z historické budovy na Náměstí Republiky, pár kroků od Obecního domu, naproti OC Palladium. Domluvte si schůzku a zastavte se u nás na kávu.",
+  "office_imgs": [
+   "of-atrium",
+   "of-hall",
+   "of-meet"
+  ],
+  "office_alts": [
+   "Atrium se skleněnou střechou v budově Náměstí Republiky 7",
+   "Vstupní hala se schodištěm",
+   "Zasedací místnost a kuchyňka"
+  ],
+  "office_note": "Foto: Scott.Weber Workspace / Chapman Taylor",
+  "office_map": "Mapa: Náměstí Republiky 7, Praha 1",
+  "office_route": "Naplánovat cestu",
+  "billing": "Fakturační údaje",
+  "post": "Korespondenční adresa",
+  "socials": "Sociální sítě",
+  "metro": "Metro B Náměstí Republiky · tramvaje 6, 8, 15, 26"
+ },
+ "partners_page": {
+  "title": "Spolupracujeme s — Bite Marks Media",
+  "description": "Klienti, partneři a vystavovatelé ASD Festu, univerzity, platformy, instituce a mediální partneři, se kterými Bite Marks Media spolupracuje.",
+  "kicker": "Spolupracujeme s",
+  "h1": "Značky, se kterými *tvoříme.*",
+  "lead": "Klienti, pro které připravujeme kampaně, přílohy a obsah, a partneři, se kterými stavíme vlastní projekty, jako je ASD Fest.",
   "partner_groups": [
    [
     "Klienti",
@@ -1080,33 +1114,18 @@
     ]
    ],
    [
+    "Platformy a instituce",
+    [
+     "Platformy a instituce"
+    ]
+   ],
+   [
     "Mediální partneři",
     [
      "Mediální partneři"
     ]
    ]
-  ],
-  "clients_kicker": "Důvěřují nám",
-  "office_kicker": "Kde nás najdete",
-  "office_title": "Náměstí Republiky 7, *v srdci Prahy.*",
-  "office_lead": "Pracujeme z historické budovy na Náměstí Republiky, pár kroků od Obecního domu, naproti OC Palladium. Domluvte si schůzku a zastavte se u nás na kávu.",
-  "office_imgs": [
-   "of-atrium",
-   "of-hall",
-   "of-meet"
-  ],
-  "office_alts": [
-   "Atrium se skleněnou střechou v budově Náměstí Republiky 7",
-   "Vstupní hala se schodištěm",
-   "Zasedací místnost a kuchyňka"
-  ],
-  "office_note": "Foto: Scott.Weber Workspace / Chapman Taylor",
-  "office_map": "Mapa: Náměstí Republiky 7, Praha 1",
-  "office_route": "Naplánovat cestu",
-  "billing": "Fakturační údaje",
-  "post": "Korespondenční adresa",
-  "socials": "Sociální sítě",
-  "metro": "Metro B Náměstí Republiky · tramvaje 6, 8, 15, 26"
+  ]
  },
  "contact": {
   "title": "Kontakt — Bite Marks Media",

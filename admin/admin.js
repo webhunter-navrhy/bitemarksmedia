@@ -160,6 +160,15 @@ function validate() {
     ensureSlug(w, cz.work);
     if (!w.skryt && !SPECIAL.includes(w.slug) && !w.img) return `Projekt „${w.title.replace(/\*/g, '')}“ nemá hlavní fotku (nebo ho skryjte).`;
   }
+  for (const v of cz.ventures) {
+    if (!String(v.name || '').trim()) return 'Jeden projekt v Built by nemá název.';
+    if (!v.slug) {
+      let s = slugify(v.name) || 'projekt-' + uid();
+      while (RESERVED.has(s) || cz.work.some((x) => x.slug === s) || cz.ventures.some((x) => x !== v && x.slug === s)) s = s + '-' + uid();
+      v.slug = s;
+    }
+  }
+  if (!cz.ventures.some((v) => !v.skryt)) return 'V Built by musí zůstat aspoň jeden viditelný projekt.';
   if (cz.work.filter((w) => !w.skryt).length < 4) return 'Na webu musí zůstat aspoň 4 viditelné projekty – úvodní stránka jich ukazuje čtyři.';
   for (const L of [cz, en]) {
     for (const it of [...L.work, ...L.ventures]) { if (it.quote && quoteEmpty(it.quote)) delete it.quote; if (it.link && !String(it.link[1] || '').trim()) delete it.link; }
@@ -279,7 +288,8 @@ function fCheck(obj, key, label, on) {
 /** jedna fotka: obj[key] = klíč obrázku nebo cesta nahrané fotky */
 function fImg(obj, key, label, o = {}) {
   const prev = h('img.prev', { src: imgSrc(obj[key]), alt: '' });
-  const set = (k) => { obj[key] = k; prev.src = imgSrc(k); bump(); o.on?.(); };
+  prev.style.visibility = obj[key] ? '' : 'hidden';
+  const set = (k) => { obj[key] = k; prev.src = imgSrc(k); prev.style.visibility = k ? '' : 'hidden'; bump(); o.on?.(); };
   return h('div.field', {}, h('span', {}, label),
     h('div.img-field', {}, prev, h('div.acts', {},
       h('button.btn.btn-sm', { type: 'button', html: IC.upload + 'Nahrát novou', onclick: async () => {
@@ -426,14 +436,14 @@ const NAV = [
   ['', 'Přehled', 'home'], ['poptavky', 'Poptávky', 'inbox'], ['-'],
   ['uvod', 'Úvodní stránka', 'text', 'cs'], ['prace', 'Projekty', 'work', 'cs'], ['pribehy', 'Příběhy klientů', 'story', 'cs'],
   ['reference', 'Reference', 'quote', 'cs'], ['sluzby', 'Služby', 'layers', 'cs'], ['built', 'Built by', 'spark', 'cs'],
-  ['journal', 'Journal', 'book', 'cs'], ['onas', 'O nás a kancelář', 'users', 'cs'], ['partneri', 'Partneři a loga', 'grid', 'partneri'],
+  ['journal', 'Journal', 'book', 'cs'], ['onas', 'O nás a kancelář', 'users', 'cs'], ['partneri', 'Spolupracujeme s (loga)', 'grid', 'partneri'],
   ['kontakty', 'Kontakty', 'phone', 'spolecne'], ['seo', 'Vyhledávače', 'search', 'cs'], ['-'],
   ['napoveda', 'Návod', 'help'], ['nastaveni', 'Heslo a odhlášení', 'gear'],
 ];
 
 function vDash() {
   const tiles = [['poptavky', 'Poptávky', 'inbox', 'Zprávy z kontaktního formuláře'], ['prace', 'Projekty', 'work', 'Case studies, fotky, pořadí'], ['reference', 'Reference', 'quote', 'Citace klientů'],
-    ['built', 'Built by', 'spark', 'ASD Fest, Hasoběh a další'], ['journal', 'Journal', 'book', 'Články na úvodní stránce'], ['partneri', 'Partneři', 'grid', 'Loga a kategorie']]
+    ['built', 'Built by', 'spark', 'ASD Fest, Hasoběh a další'], ['journal', 'Journal', 'book', 'Články na úvodní stránce'], ['partneri', 'Spolupracujeme s', 'grid', 'Loga partnerů a klientů']]
     .map(([id, label, ic, sub]) => h('a.tile', { href: '#/' + id }, h('span', { html: IC[ic] }), h('b', {}, label), h('small', {}, sub)));
   const newBox = h('div');
   view('Dobrý den 👋', 'Tady upravujete web Bite Marks Media: projekty, texty v češtině i angličtině, fotky, reference, loga partnerů a kontakty. Změny uložíte tlačítkem „Uložit změny“ dole – na webu se objeví zhruba za 2 minuty.',
@@ -492,7 +502,8 @@ function vUvod() {
     card('Co děláme', 'Šest disciplín – jejich texty upravíte v sekci Služby.', ...fields(H, [['services_kicker', 'Štítek'], ['services_title', 'Nadpis']])),
     card('Vybrané projekty', 'Na úvodní stránce se ukazují první čtyři projekty ze sekce Projekty.', ...fields(H, [['work_kicker', 'Štítek'], ['work_title', 'Nadpis']])),
     card('Built by', null, ...fields(H, [['built_kicker', 'Štítek'], ['built_title', 'Nadpis', 'm'], ['built_text', 'Text', 'm']])),
-    card('Filozofie', 'Hodnoty pod nadpisem upravíte v sekci O nás.', ...fields(H, [['phil_kicker', 'Štítek'], ['phil_title', 'Nadpis'], ['phil_text', 'Text', 'm']])),
+    card('Filozofie', 'Hodnoty pod nadpisem upravíte v sekci O nás.', ...fields(H, [['phil_kicker', 'Štítek'], ['phil_title', 'Nadpis'], ['phil_text', 'Text', 'm']]),
+      EN() ? note('Fotka se mění v české verzi a platí pro oba jazyky.') : fImg(S.D.cs.home, 'phil_img', 'Fotka vedle filozofie', { name: 'filozofie', hint: 'Stejná fotka je i u hodnot na stránce O nás. Ideálně na výšku.' })),
     card('Journal', 'Na úvodní stránce se ukazují první tři články ze sekce Journal.', ...fields(H, [['journal_kicker', 'Štítek'], ['journal_title', 'Nadpis']])),
     card('Výzva dole na každé stránce', null, ...fields(T().ui, [['cta_text', 'Text nad tlačítkem', 'm']])));
 }
@@ -574,10 +585,12 @@ function vReference() {
 /* ---------------------------------------------------------------- služby */
 function vSluzby() {
   const P = T().services_page;
-  view('Služby', 'Šest disciplín, každá má vlastní stránku. Upravujete jejich texty; fotky a vizuály disciplín ladíme my.',
+  const czOf = (s) => S.D.cs.services.find((x) => x.slug === s.slug) || s;
+  view('Služby', 'Šest disciplín, každá má vlastní stránku. Upravujete jejich texty a fotku (na kartě na úvodní stránce, v seznamu služeb a vedle nadpisu stránky disciplíny).',
     langBar(),
-    fList(T().services, { title: (s) => s.name, sub: (s) => s.short, noSort: true, noDelete: true,
-      body: (s, b, r) => b.append(fText(s, 'short', 'Krátký popis (na kartě)', { multi: true, rows: 3, on: r }), fText(s, 'h1', 'Nadpis stránky disciplíny'), fText(s, 'lead', 'Úvodní text', { multi: true, rows: 4 }),
+    fList(T().services, { title: (s) => s.name, sub: (s) => s.short, noSort: true, noDelete: true, thumb: (s) => czOf(s).img,
+      body: (s, b, r) => b.append(EN() ? note('Fotka se mění v české verzi a platí pro oba jazyky.') : fImg(s, 'img', 'Fotka disciplíny', { name: s.slug, on: r, hint: 'Na úvodní stránce je černobílá a po najetí myší se zbarví.' }),
+        fText(s, 'short', 'Krátký popis (na kartě)', { multi: true, rows: 3, on: r }), fText(s, 'h1', 'Nadpis stránky disciplíny'), fText(s, 'lead', 'Úvodní text', { multi: true, rows: 4 }),
         fPairs(s.items, 'Co přesně děláme', [['Nadpis', false], ['Text', true]], { add: 'Přidat bod' })) }),
     card('Obory, kterým rozumíme', 'Číslovaný seznam na stránce Co děláme.', ...fields(P, [['areas_kicker', 'Nadpis']]), fPairs(P.areas, null, [['Obor', false], ['Popis', true]], { add: 'Přidat obor' })),
     card('Úvod stránky Co děláme', null, ...fields(P, [['kicker', 'Štítek'], ['h1', 'Nadpis'], ['lead', 'Text', 'm']])));
@@ -586,6 +599,7 @@ function vSluzby() {
 /* ---------------------------------------------------------------- built by */
 function ventureTexts(v, r) {
   return [
+    fText(v, 'name', 'Název projektu', { on: r }),
     row2(fText(v, 'cat', 'Typ projektu', { on: r, ph: 'Kariérní festival' }), fText(v, 'when', 'Kdy (nepovinné)', { ph: '27. 10. 2026' })),
     fText(v, 'where', 'Kde (nepovinné)'),
     fText(v, 'short', 'Krátký popis (v seznamu na úvodní stránce)', { multi: true, rows: 2, on: r }),
@@ -599,13 +613,19 @@ function ventureTexts(v, r) {
 function vBuilt() {
   const en = EN();
   const P = T().built_page;
-  view('Built by', 'Vlastní projekty Bite Marks. Pořadí zde = pořadí na webu. Loga projektů ladíme my – nový projekt vám rádi přidáme.',
+  const FIXED = ['asd-fest', 'hasobeh', 'drzime-ti-palce', 'gryfix'];
+  view('Built by', 'Vlastní projekty Bite Marks. Pořadí zde = pořadí na webu. Nový projekt přidáte tlačítkem dole – nejdřív je skrytý, po vyplnění odškrtněte „Skrýt na webu“.',
     langBar(),
-    fList(S.D.cs.ventures, { title: (v) => v.name, sub: (v) => (en ? enOf('ventures', v)?.short : v.short) || v.short, noSort: en, noDelete: true, thumb: (v) => v.img || v.peek,
+    fList(S.D.cs.ventures, { title: (v) => (en && enOf('ventures', v)?.name) || v.name, sub: (v) => [v.skryt ? 'skryto' : '', (en ? enOf('ventures', v)?.short : v.short) || v.short].filter(Boolean).join(' · '), noSort: en, noDelete: en, thumb: (v) => v.tile || v.img || v.peek,
+      addLabel: 'Přidat projekt', make: en ? null : () => ({ slug: '', name: '', logo: '', cat: '', short: '', lead: '', facts: [], blocks: [], gallery: [], alts: [], img: '', tile: '', skryt: true }),
+      onDelete: (v) => { if (v.slug) S.D.en.ventures = S.D.en.ventures.filter((x) => x.slug !== v.slug); },
       body: (v, el, r) => {
         if (en) { const e = enOf('ventures', v); if (!e) return el.append(enCreateBtn('ventures', v, () => route())); el.append(...ventureTexts(e, r)); if ((v.gallery || []).length) el.append(h('div.field', {}, h('span', {}, 'Popisky fotek (English)'), fAlts(v, e))); return; }
-        el.append(...ventureTexts(v, r), subH('Odkaz a fotky'),
+        el.append(fCheck(v, 'skryt', 'Skrýt na webu', r), ...ventureTexts(v, r), subH('Odkaz, logo a fotky'),
           fText(v, 'url', 'Web projektu', { type: 'url', ph: 'https://' }),
+          ...(FIXED.includes(v.slug) ? [] : [fImg(v, 'logo_img', 'Logo projektu', { name: 'logo-' + (v.slug || 'projekt'), max: 900, hint: 'Web logo sám převede na jednobarevnou siluetu (krémovou na vínové). Ideálně PNG s průhledným nebo bílým pozadím. Bez loga se ukáže název písmem.' })]),
+          fImg(v, 'tile', 'Fotka dlaždice (pod logem, s vínovým filtrem)', { name: v.slug || 'projekt', on: r, hint: 'Dlaždice na stránce Built by: fotka se sama ztlumí do vínové a logo se položí přes ni. Vyberte fotku bez loga a nápisů.' }),
+          h('button.btn.btn-sm.btn-ghost', { type: 'button', onclick: () => { v.tile = ''; bump(); route(); } }, 'Odebrat fotku dlaždice'),
           fImg(v, 'img', 'Velká fotka (pod úvodem stránky)', { name: v.slug, on: r, hint: 'Prázdné = stránka bude bez velké fotky.' }),
           h('div.field', {}, h('span', {}, 'Fotogalerie'), fGallery(v, enOf('ventures', v), { name: v.slug }), h('small', {}, 'Galerie se ukáže pod textem (bez fotky, která je už nahoře).')),
           h('button.btn.btn-sm.btn-ghost', { type: 'button', onclick: () => { v.img = ''; bump(); route(); } }, 'Odebrat velkou fotku'));
@@ -650,10 +670,10 @@ function vOnas() {
 }
 
 /* ---------------------------------------------------------------- partneři */
-const PCATS = ['Klienti', 'Soukromý sektor', 'Státní sektor', 'S podporou', 'Univerzity', 'Mediální partneři'];
+const PCATS = ['Klienti', 'Soukromý sektor', 'Státní sektor', 'S podporou', 'Univerzity', 'Platformy a instituce', 'Mediální partneři'];
 function vPartneri() {
   const L = S.D.partneri;
-  const A = T().about;
+  const A = T().partners_page;
   const listBox = h('div');
   let cat = PCATS[0];
   const logoSrc = (p) => p.logo ? imgSrc(p.logo) : CFG.site + 'img/p/' + p.slug + '.png';
@@ -682,9 +702,9 @@ function vPartneri() {
       } }));
   };
   render();
-  view('Partneři a loga', 'Stěna log na stránce O nás. Loga se na webu samy převedou na jednotnou tmavou siluetu a velikostně vyrovnají – nahrajte ideálně PNG nebo SVG převedené do PNG, s průhledným nebo bílým pozadím.',
-    card('Loga', 'Pořadí v kategorii = pořadí na webu.', listBox),
-    card('Texty sekce', null, langBar(), ...fields(A, [['partners_kicker', 'Štítek'], ['partners_title', 'Nadpis', 't', ACC], ['partners_lead', 'Text', 'm']]),
+  view('Partneři a loga', 'Stránka „Spolupracujeme s“ v horním menu; loga z kategorie Klienti jsou i v pruhu „Trusted by“ na úvodní stránce. Loga se na webu samy převedou na jednotnou tmavou siluetu a velikostně vyrovnají – nahrajte ideálně PNG nebo SVG převedené do PNG, s průhledným nebo bílým pozadím.',
+    card('Loga', 'Pořadí v kategorii = pořadí na webu. Prázdná kategorie se na webu neukáže.', listBox),
+    card('Texty stránky Spolupracujeme s', null, langBar(), ...fields(A, [['kicker', 'Štítek'], ['h1', 'Nadpis', 't', ACC], ['lead', 'Text', 'm']]),
       h('div.field', {}, h('span', {}, 'Nadpisy skupin'), ...A.partner_groups.map((g) => fText(g, 0, 'Skupina: ' + g[1].join(' + '))))));
 }
 
@@ -702,7 +722,7 @@ function vKontakty() {
 /* ---------------------------------------------------------------- vyhledávače */
 function vSeo() {
   const L = T();
-  const pages = [['home', 'Úvodní stránka'], ['services_page', 'Co děláme'], ['work_page', 'Práce'], ['built_page', 'Built by'], ['journal_page', 'Journal'], ['about', 'O nás'], ['contact', 'Kontakt']];
+  const pages = [['home', 'Úvodní stránka'], ['services_page', 'Co děláme'], ['work_page', 'Práce'], ['built_page', 'Built by'], ['journal_page', 'Journal'], ['partners_page', 'Spolupracujeme s'], ['about', 'O nás'], ['contact', 'Kontakt']];
   view('Vyhledávače', 'Titulek a popis, které Google ukazuje ve výsledcích hledání a sítě při sdílení odkazu. Titulek ideálně do 60 znaků, popis 120–160 znaků. Podstránky projektů a služeb berou titulek z nadpisu a popis z úvodního textu.',
     langBar(),
     ...pages.map(([k, t]) => { const cnt = h('small'); const P = L[k]; const upd = () => { cnt.textContent = `Titulek ${String(P.title || '').length} znaků · popis ${String(P.description || '').length} znaků`; }; upd();
@@ -713,6 +733,7 @@ function vNapoveda() {
   view('Návod', null,
     card('Nový projekt', null, h('div.help', { html: '<ol><li>Otevřete <b>Projekty</b> a dole klikněte na <b>Přidat projekt</b>.</li><li>Vyplňte nadpis, klienta, perex a bloky příběhu. Nahrajte hlavní fotku a galerii (můžete vybrat víc fotek najednou).</li><li>Až bude hotový, odškrtněte <b>Skrýt na webu</b> a dole klikněte na <b>Uložit změny</b>.</li><li>Přepněte nahoře na <b>English</b>, rozklikněte projekt a klikněte na <b>Vytvořit anglickou verzi</b> – pak přeložte texty.</li></ol>' })),
     card('Pořadí projektů', null, h('div.help', { html: '<ol><li>V <b>Projektech</b> měníte pořadí šipkami nahoru a dolů.</li><li>První čtyři viditelné projekty jsou i na úvodní stránce – první dva velké, další dva jako dlaždice.</li></ol>' })),
+    card('Nový projekt v Built by', null, h('div.help', { html: '<ol><li>Otevřete <b>Built by</b> a dole klikněte na <b>Přidat projekt</b>.</li><li>Vyplňte název a texty, nahrajte logo, fotku dlaždice a případně galerii.</li><li>Odškrtněte <b>Skrýt na webu</b> a uložte změny.</li></ol>' })),
     card('Zvýraznění v nadpisech', null, h('div.help', { html: '<p>Slova mezi hvězdičkami se na webu zvýrazní barvou. Například <code>Obsah, u kterého se *přestane scrollovat.*</code></p>' })),
     card('Fotky', null, h('div.help', { html: '<ol><li>Fotky se při nahrání samy zmenší, web z nich připraví několik velikostí pro mobil i velké obrazovky.</li><li><b>Vybrat z webu</b> nabídne fotky, které už na webu jsou.</li><li>Ke každé fotce napište krátký popis – pomáhá vyhledávačům i nevidomým.</li></ol>' })),
     card('Poptávky', null, h('div.help', { html: '<ol><li>Zprávy z kontaktního formuláře najdete v sekci <b>Poptávky</b> (posílání i e-mailem vám rádi zapneme).</li><li>Kliknutím otevřete detail, nastavíte stav a připíšete si poznámku.</li></ol>' })),

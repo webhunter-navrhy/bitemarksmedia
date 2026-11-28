@@ -1,7 +1,82 @@
 [
  {
+  "slug": "c-skoda",
+  "name": "Škoda Group",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-iveco",
+  "name": "Iveco Group",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-pmi",
+  "name": "Philip Morris ČR",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-msd",
+  "name": "MSD",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-gls",
+  "name": "GLS",
+  "cat": "Klienti"
+ },
+ {
   "slug": "c-aero",
   "name": "Aero Vodochody",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-raynet",
+  "name": "Raynet",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-gordic",
+  "name": "Gordic",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-tece",
+  "name": "TECE",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-ujv",
+  "name": "Skupina ÚJV",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-czechtourism",
+  "name": "CzechTourism",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-czechitas",
+  "name": "Czechitas",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-muni",
+  "name": "Masarykova univerzita",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-vscht",
+  "name": "VŠCHT Praha",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-tos",
+  "name": "TOS Varnsdorf",
+  "cat": "Klienti"
+ },
+ {
+  "slug": "c-amsp",
+  "name": "AMSP ČR",
   "cat": "Klienti"
  },
  {
@@ -35,11 +110,6 @@
   "cat": "Soukromý sektor"
  },
  {
-  "slug": "c-amsp",
-  "name": "AMSP ČR",
-  "cat": "Klienti"
- },
- {
   "slug": "api",
   "name": "API",
   "cat": "S podporou"
@@ -68,16 +138,6 @@
   "slug": "cooper-standard",
   "name": "Cooper-Standard",
   "cat": "Soukromý sektor"
- },
- {
-  "slug": "c-czechitas",
-  "name": "Czechitas",
-  "cat": "Klienti"
- },
- {
-  "slug": "c-czechtourism",
-  "name": "CzechTourism",
-  "cat": "Klienti"
  },
  {
   "slug": "daniel-arms",
@@ -135,16 +195,6 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "c-gls",
-  "name": "GLS",
-  "cat": "Klienti"
- },
- {
-  "slug": "c-gordic",
-  "name": "Gordic",
-  "cat": "Klienti"
- },
- {
   "slug": "grapecare",
   "name": "GRAPECARE",
   "cat": "Soukromý sektor"
@@ -158,11 +208,6 @@
   "slug": "infrahex",
   "name": "Infrahex",
   "cat": "Soukromý sektor"
- },
- {
-  "slug": "c-iveco",
-  "name": "Iveco Group",
-  "cat": "Klienti"
  },
  {
   "slug": "jihomoravsky-kraj",
@@ -215,16 +260,6 @@
   "cat": "S podporou"
  },
  {
-  "slug": "c-msd",
-  "name": "MSD",
-  "cat": "Klienti"
- },
- {
-  "slug": "c-muni",
-  "name": "Masarykova univerzita",
-  "cat": "Klienti"
- },
- {
   "slug": "omnipol-defence",
   "name": "Omnipol Defence",
   "cat": "Soukromý sektor"
@@ -250,11 +285,6 @@
   "cat": "Soukromý sektor"
  },
  {
-  "slug": "c-pmi",
-  "name": "Philip Morris ČR",
-  "cat": "Klienti"
- },
- {
   "slug": "policie-ceske-republiky",
   "name": "Policie České republiky",
   "cat": "Státní sektor"
@@ -270,11 +300,6 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "c-raynet",
-  "name": "Raynet",
-  "cat": "Klienti"
- },
- {
   "slug": "regionalni-hospodarska-komora-brno",
   "name": "Regionální hospodářská komora Brno",
   "cat": "S podporou"
@@ -283,11 +308,6 @@
   "slug": "safran-group",
   "name": "SAFRAN Group",
   "cat": "Soukromý sektor"
- },
- {
-  "slug": "c-skoda",
-  "name": "Škoda Group",
-  "cat": "Klienti"
  },
  {
   "slug": "slezska-univerzita",
@@ -310,29 +330,14 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "c-tece",
-  "name": "TECE",
-  "cat": "Klienti"
- },
- {
   "slug": "technologicke-centrum-praha",
   "name": "Technologické Centrum Praha",
   "cat": "S podporou"
  },
  {
-  "slug": "c-tos",
-  "name": "TOS Varnsdorf",
-  "cat": "Klienti"
- },
- {
   "slug": "u-c-uas",
   "name": "U&C UAS",
   "cat": "Soukromý sektor"
- },
- {
-  "slug": "c-ujv",
-  "name": "Skupina ÚJV",
-  "cat": "Klienti"
  },
  {
   "slug": "univerzita-obrany",
@@ -358,11 +363,6 @@
   "slug": "vojenska-policie",
   "name": "Vojenská Policie",
   "cat": "Státní sektor"
- },
- {
-  "slug": "c-vscht",
-  "name": "VŠCHT Praha",
-  "cat": "Klienti"
  },
  {
   "slug": "vut-brno",

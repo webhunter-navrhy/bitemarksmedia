@@ -51,7 +51,7 @@
 {%- endmacro -%}
 
 {%- macro svc_card(s) -%}
-{%- set k = SERVICE_IMG[s.slug] -%}
+{%- set k = svc_img(s) -%}
 <a class="svc" href="{{ href('sluzby/' ~ s.slug ~ '/') }}">
   <span class="svc-img{% if not k.startswith('r-') %} bw{% endif %}">{{ pic(k, '', '(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw') }}</span>
   <span class="svc-name" lang="en">{{ s.name }}</span>
@@ -88,7 +88,7 @@
 {%- endmacro -%}
 
 {%- macro venture_row(v) -%}
-{%- set pk = v.peek or v.img -%}
+{%- set pk = v.peek or v.tile or v.img -%}
 <li><a class="vrow" href="{{ href('built-by/' ~ v.slug ~ '/') }}"{% if pk %} data-img="{{ base }}img/{{ pk }}-{{ IMG[pk].w[0] }}.webp?v={{ IMG[pk].v }}"{% endif %}>
   <span class="vrow-logo vl-{{ v.logo }}" role="img" aria-label="{{ v.name }}">{{ VLOGO[v.logo] | safe }}</span>
   <span class="vrow-cat lbl">{{ v.cat }}{% if v.when %}<br>{{ v.when }}{% endif %}</span>
@@ -99,7 +99,7 @@
 
 {%- macro venture_tile(v) -%}
 <a class="vtile" href="{{ href('built-by/' ~ v.slug ~ '/') }}">
-  {%- set ti = {'asd-fest': 'asd-spark', 'hasobeh': 'haso-run'}.get(v.slug) -%}
+  {%- set ti = v.tile if v.tile in IMG else {'asd-fest': 'asd-spark', 'hasobeh': 'haso-run'}.get(v.slug) -%}
   <span class="vtile-media">{% if ti %}{{ pic(ti, '', '(min-width: 900px) 44vw, 94vw') }}{% endif %}<span class="vtile-logo vl-{{ v.logo }}" role="img" aria-label="{{ v.name }}">{{ VLOGO[v.logo] | safe }}</span></span>
   <span class="lbl case-meta"><span>{{ v.cat }}</span>{% if v.when %}<span>{{ v.when }}</span>{% endif %}</span>
   <span class="wtile-title">{{ v.short }}</span>
@@ -160,26 +160,23 @@
 {%- macro logos(kicker) -%}
 <div class="logos-wrap">
   <p class="lbl" lang="en">{{ kicker }}</p>
-  <ul class="logos" role="list">{% for k in c.clients %}<li><img src="{{ base }}img/logo-{{ k }}.png?v={{ LOGOS[k].v }}" width="{{ LOGOS[k].w }}" height="{{ LOGOS[k].h }}" alt="{{ c.client_names[k] }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
+  <ul class="logos" role="list">{% for x in PARTNERS.get('Klienti', []) %}<li><img src="{{ base }}img/p/{{ x.slug }}.png?v={{ x.v }}" width="{{ x.w }}" height="{{ x.h }}" style="width:{{ '%.2f' % (x.cw * 0.8) }}rem" alt="{{ x.name }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
 </div>
 {%- endmacro -%}
 
 {%- macro partner_wall(P) -%}
-<section class="sec pwall-sec" aria-labelledby="h-partners">
+<section class="sec sec-top pwall-sec" aria-label="{{ P.kicker }}">
   <div class="wrap">
-    <div class="pwall-head">
-      <p class="lbl">{{ P.partners_kicker }}</p>
-      <h2 class="h2" id="h-partners">{{ P.partners_title | acc }}</h2>
-      <p class="pwall-lead">{{ P.partners_lead }}</p>
-    </div>
     {% for title, cats in P.partner_groups %}
     {% set items = [] %}{% for ct in cats %}{% for x in PARTNERS.get(ct, []) %}{% do items.append(x) %}{% endfor %}{% endfor %}
+    {% if items %}
     <div class="pgroup">
       <p class="pgroup-t"><span>{{ title }}</span><span class="pgroup-n">{{ items | length }}</span></p>
       <ul class="pwall" role="list">
         {% for x in items %}{% set nm = x.name %}<li><img src="{{ base }}img/p/{{ x.slug }}.png?v={{ x.v }}" width="{{ x.w }}" height="{{ x.h }}" style="width:{{ x.cw }}rem" alt="{{ nm }}" title="{{ nm }}" loading="lazy" decoding="async"></li>{% endfor %}
       </ul>
     </div>
+    {% endif %}
     {% endfor %}
   </div>
 </section>

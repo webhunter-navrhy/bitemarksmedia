@@ -11,7 +11,7 @@
     <ol class="rows" role="list">
       {% for s in t.services %}
       <li><a class="row" href="{{ m.href('sluzby/' ~ s.slug ~ '/') }}">
-        <span class="row-img{% if not SERVICE_IMG[s.slug].startswith('r-') %} bw{% endif %}">{{ m.pic(SERVICE_IMG[s.slug], '', '12rem') }}</span>
+        {% set k = svc_img(s) %}<span class="row-img{% if not k.startswith('r-') %} bw{% endif %}">{{ m.pic(k, '', '12rem') }}</span>
         <span class="row-name" lang="en">{{ s.name }}</span>
         <span class="row-short">{{ s.short }}</span>
         <span class="row-go">{{ m.arrow() }}</span>

@@ -106,7 +106,7 @@
 {# 03 PHILOSOPHY: měkké × lesklé #}
 <section class="sec phil" aria-labelledby="h-phil">
   <div class="wrap phil-grid">
-    <figure class="phil-img">{{ m.pic('r-suede-p', '', '(min-width: 900px) 40vw, 92vw') }}</figure>
+    <figure class="phil-img">{{ m.pic(H.phil_img if H.phil_img in IMG else 'r-suede-p', '', '(min-width: 900px) 40vw, 92vw') }}</figure>
     <div class="phil-copy">
       <p class="lbl">{{ H.phil_kicker }}</p>
       <h2 class="h2" id="h-phil" lang="en">{{ H.phil_title }}</h2>

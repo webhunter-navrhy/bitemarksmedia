@@ -4,7 +4,7 @@
 {% block title %}{{ P.title }}{% endblock %}
 {% block description %}{{ P.description }}{% endblock %}
 {% block main %}
-{{ m.page_hero(P.kicker, P.h1, P.lead, [('', ui.nav[4][1])]) }}
+{{ m.page_hero(P.kicker, P.h1, P.lead, [('', NAV['o-nas'])]) }}
 
 <section class="sec sec-top" aria-labelledby="h-team">
   <div class="wrap">
@@ -43,7 +43,7 @@
 
 <section class="sec phil" aria-labelledby="h-values">
   <div class="wrap phil-grid">
-    <figure class="phil-img">{{ m.pic('r-suede-p', '', '(min-width: 900px) 40vw, 94vw') }}</figure>
+    <figure class="phil-img">{{ m.pic(t.home.phil_img if t.home.phil_img in IMG else 'r-suede-p', '', '(min-width: 900px) 40vw, 94vw') }}</figure>
     <div class="phil-copy">
       <p class="lbl">{{ P.values_kicker }}</p>
       <h2 class="h2" id="h-values" lang="en">{{ t.home.phil_title }}</h2>
@@ -74,7 +74,6 @@
   </div>
 </section>
 
-{{ m.partner_wall(P) }}
 {{ m.office(P) }}
 {{ m.cta() }}
 {% endblock %}

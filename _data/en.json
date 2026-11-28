@@ -24,6 +24,10 @@
     "Journal"
    ],
    [
+    "spolupracujeme",
+    "We work with"
+   ],
+   [
     "o-nas",
     "About"
    ]
@@ -162,7 +166,6 @@
   {
    "slug": "editorials",
    "name": "Editorials",
-   "img": "svc-editorials",
    "h1": "Premium supplements and content people actually read.",
    "short": "Employer branding and business supplements in premium magazines.",
    "lead": "Regular employer branding and business supplements in premium magazines. We handle the topics, interviews and design, then deliver the finished issue to conferences, fairs, universities and wherever else your audience is.",
@@ -192,7 +195,6 @@
   {
    "slug": "campaigns",
    "name": "Campaigns",
-   "img": "svc-campaigns",
    "h1": "Campaigns that connect online and offline.",
    "short": "Partnerships through online articles and social media communication. Short- and long-term custom media and marketing campaigns.",
    "lead": "We develop the concept, visuals, print, outdoor and video, then launch and evaluate them. Clients value our speed on ad hoc activations as much as a long-term plan with a rich mix of channels.",
@@ -222,7 +224,6 @@
   {
    "slug": "strategies",
    "name": "Strategies",
-   "img": "svc-strategies",
    "h1": "Perspective, a roadmap and a clear plan.",
    "short": "Regular marketing consultations, media planning, campaign development and brand identity.",
    "lead": "Getting the right mix, idea and impact into your communication isn’t always as easy as it looks. We lend a hand, draw up a roadmap and make sure your brand stays true to itself.",
@@ -256,7 +257,6 @@
   {
    "slug": "events",
    "name": "Events",
-   "img": "svc-events",
    "h1": "Events that leave a mark.",
    "short": "We run our own events and fairs, and help our clients create events that leave a mark. From team building and conferences to large-scale projects.",
    "lead": "Corporate, partner and customer events, student events, open days, press events and anniversaries. Nothing beats communication face to face, eye to eye.",
@@ -286,7 +286,6 @@
   {
    "slug": "media",
    "name": "Media",
-   "img": "svc-media",
    "h1": "Media, social and content that speak for you.",
    "short": "We run our own online magazine with the latest from business, careers and innovation. Optimised for both SEO and GEO search.",
    "lead": "We publish our own magazine, bitemarks.cz. We write articles for it and for partner sites with both SEO and GEO in mind, so search engines and AI can find them, and we amplify their reach through LinkedIn and Meta.",
@@ -320,7 +319,6 @@
   {
    "slug": "experiences",
    "name": "Experiences",
-   "img": "svc-experiences",
    "h1": "Experiences and things people take home.",
    "short": "One of our projects focuses on experiential team building for companies; the other brings education in social and individual preparedness and resilience.",
    "lead": "Merch that doesn’t end up in a drawer, sampling where customers really get their hands on the product, and experiences that stay with people.",
@@ -1073,9 +1071,34 @@
     "Czech HR Association"
    ]
   ],
-  "partners_kicker": "Partners",
-  "partners_title": "Brands we *create with.*",
-  "partners_lead": "Clients we create campaigns, supplements and content for, and partners we build our own projects with, such as ASD Fest.",
+  "clients_kicker": "Trusted by",
+  "office_kicker": "Where to find us",
+  "office_title": "Náměstí Republiky 7, *in the heart of Prague.*",
+  "office_lead": "We work from a historic building on Náměstí Republiky, a few steps from the Municipal House. Book a meeting and drop by for a coffee.",
+  "office_imgs": [
+   "of-atrium",
+   "of-hall",
+   "of-meet"
+  ],
+  "office_alts": [
+   "Atrium with a glass roof at Náměstí Republiky 7",
+   "Entrance hall with staircase",
+   "Meeting room and kitchen"
+  ],
+  "office_note": "Photo: Scott.Weber Workspace / Chapman Taylor",
+  "office_map": "Map: Náměstí Republiky 7, Prague 1",
+  "office_route": "Get directions",
+  "billing": "Billing details",
+  "post": "Correspondence address",
+  "socials": "Social media",
+  "metro": "Metro B Náměstí Republiky · trams 6, 8, 15, 26"
+ },
+ "partners_page": {
+  "title": "We work with — Bite Marks Media",
+  "description": "Clients, ASD Fest partners and exhibitors, universities, platforms, institutions and media partners Bite Marks Media works with.",
+  "kicker": "We work with",
+  "h1": "Brands we *create with.*",
+  "lead": "Clients we create campaigns, supplements and content for, and partners we build our own projects with, such as ASD Fest.",
   "partner_groups": [
    [
     "Clients",
@@ -1098,33 +1121,18 @@
     ]
    ],
    [
+    "Platforms and institutions",
+    [
+     "Platformy a instituce"
+    ]
+   ],
+   [
     "Media partners",
     [
      "Mediální partneři"
     ]
    ]
-  ],
-  "clients_kicker": "Trusted by",
-  "office_kicker": "Where to find us",
-  "office_title": "Náměstí Republiky 7, *in the heart of Prague.*",
-  "office_lead": "We work from a historic building on Náměstí Republiky, a few steps from the Municipal House. Book a meeting and drop by for a coffee.",
-  "office_imgs": [
-   "of-atrium",
-   "of-hall",
-   "of-meet"
-  ],
-  "office_alts": [
-   "Atrium with a glass roof at Náměstí Republiky 7",
-   "Entrance hall with staircase",
-   "Meeting room and kitchen"
-  ],
-  "office_note": "Photo: Scott.Weber Workspace / Chapman Taylor",
-  "office_map": "Map: Náměstí Republiky 7, Prague 1",
-  "office_route": "Get directions",
-  "billing": "Billing details",
-  "post": "Correspondence address",
-  "socials": "Social media",
-  "metro": "Metro B Náměstí Republiky · trams 6, 8, 15, 26"
+  ]
  },
  "contact": {
   "title": "Contact — Bite Marks Media",
