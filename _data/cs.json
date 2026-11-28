@@ -672,7 +672,7 @@
    "cat": "Kariérní festival",
    "peek": "asd-022",
    "url": "https://asdfest.cz/",
-   "img": "v-asd",
+   "img": "asd-022",
    "card": "asd-web",
    "when": "I. ročník 27. 10. 2026 Brno, II. ročník 3.-5. 11. 2027 Praha",
    "where": "I. ročník Výstaviště Brno, II. ročník PVA EXPO Praha",
@@ -699,19 +699,19 @@
    "blocks": [
     [
      "Kariéra, byznys, edukace, zážitky",
-     "Osobní setkání s firmami, které hledají talenty, příběhy lidí z praxe, VR a simulace, panelové diskuze a networking studentů, profesionálů, univerzit a firem na jednom místě."
+     "Kariérní přednášky a osobní setkání profesionálů se studenty a veřejností, odborné přednášky a program, zážitková zóna \"Krize nanečisto\", která návštěvníky seznámila se základy první pomoci, reakce na blackout, přípravu na prvních 72 hodin krize a další oblasti bezpečnosti a připravenosti. Veletrh doplnily dynamické ukázky od státních složek a expozice techniky, výstroje a inovací."
     ],
     [
-     "Čtyři zóny",
-     "Main stage s přednáškami a panely, Second stage s osobnostmi z praxe, Business lounge pro vystavovatele a speakery a Krize nanečisto: první pomoc, bushcraft, sebeobrana a krizové situace naživo."
+     "Záštity a podpora",
+     "První ročník veletrhu získal záštity od Ministerstva obrany, hejtmana Jihomoravského kraje i primátorky města Brna."
     ],
     [
      "Secret mission",
-     "Návštěvníci plní úkoly, sbírají razítka a odemykají odměny. Hra propojí jejich setkání s firmami v jeden zážitek."
+     "Návštěvníci během celého dne plnili úkoly, procházeli stánky a zodpovídali otázky. Na konci dne byli vyhlášeni vítězové a rozdány hodnotné dárky od našich partnerů."
     ]
    ],
-   "partners_label": "Mezi vystavovateli a partnery",
-   "partners": "OMNIPOL Group, PBS, Policie ČR, Hasičský záchranný sbor ČR, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, Univerzita obrany, VUT Brno, ČVUT, ESA Technology Broker, Forbes a další.",
+   "partners_label": "Vystavovatelé a partneři",
+   "partners": "Armáda ČR, Policie ČR, HZS ČR, Vojenské Policie, Vězeňská služba, Omnipol Group, PBS, Česká zbrojovka, Aero Vodochody, U&C UAS, Moravský letecký klastr, Univerzita obrany, VUT, Daniel Arms a další",
    "gallery": [],
    "alts": []
   },
