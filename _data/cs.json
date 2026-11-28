@@ -788,12 +788,12 @@
    "img": "",
    "when": "",
    "where": "",
-   "short": "Ambasadoři drží palce vám, vy pomáháte dětem.",
-   "lead": "Platforma, která vznikla z osobní zkušenosti. Vyberete si ambasadora — sportovce nebo umělce —, který drží palce vám, a společně pomáháte dětem s onkologickým onemocněním a mladým lidem na vozíčku.",
+   "short": "Jak často řeknete \"držím ti palce\" a jak často drží palce někdo vám? Projekt má za cíl podpořit děti a dospělé, kteří následkem nehody či úrazu skončili na invalidním vozíčku, či s jiným vážným handicapem.",
+   "lead": "Platforma, která vznikla s jasným cílem - držet palce těm, které nehoda, náhoda a smůla stála běžný způsob života. Ve spolupráci s ambasadory a dárci z řad široké veřejnosti máme za cíl podpořit lidi, kteří se ocitli na vozíčku a změnil se jim celý život.",
    "facts": [
     [
      "Příspěvek",
-     "Od 1 000 Kč měsíčně"
+     "Od 99 Kč měsíčně"
     ],
     [
      "Transparentnost",
@@ -801,36 +801,38 @@
     ],
     [
      "Ambasadoři",
-     "Sportovci a umělci"
+     "Známé osobnosti ze světa kultury, sportu a byznysu."
     ]
    ],
    "blocks": [
     [
      "Jak to funguje",
-     "Tři kroky, žádná byrokracie: vyberete si ambasadora, zvolíte příspěvek a sledujete dopad díky čtvrtletnímu výpisu z transparentního účtu."
+     "Tři kroky, žádná byrokracie: vyberete si ambasadora, zvolíte příspěvek, víte, že vám ambasador drží palce a společně držíte palce lidem, kteří vaši podporu skutečně potřebují."
     ],
     [
      "Kam jdou peníze",
-     "40 % dětem a dospívajícím s onkologickým onemocněním nebo na vozíčku, 30 % ambasadorům, 30 % na provoz, osvětové kampaně a benefiční akce."
+     "40 % částky putuje přímo na podporu dětí a dospělých na vozíčku, 30 % částky je odměna ambasadorů, 30 % částky zůstává na provoz, osvětové kampaně a benefiční akce."
     ]
    ],
    "quote": [
     "Byla jsem sportovec. Dokud mě nepotkal úraz, který mě na rok vyřadil z provozu. Jsou lidé, pro které to není rok, ale celý život. Buďme tu pro ně.",
     "Valérie Čížková",
     "zakladatelka"
-   ]
+   ],
+   "gallery": [],
+   "alts": []
   },
   {
    "slug": "gryfix",
    "name": "Gryfix Experience",
    "logo": "gryfix",
    "cat": "Teambuildingy",
-   "url": "",
+   "url": "www.gryfix.cz",
    "img": "",
    "when": "",
    "where": "",
-   "short": "Zážitkové teambuildingy pro firmy.",
-   "lead": "Zážitkové teambuildingy zaměřené na kooperaci v náročných situacích, fungování pod tlakem, psychodiagnostiku a rozvoj jednotlivců i týmů.",
+   "short": "Zážitkové teambuildingy pro firmy, které prověří teamovou schopnost kooperace, krizové komunikace a kreativního řešení problémů.",
+   "lead": "Zážitkové teambuildingy zaměřené na kooperaci v náročných situacích, fungování pod tlakem, psychodiagnostiku a rozvoj jednotlivců i týmů. Součástí programu jsou kooperační hry, praktické vzdělání v oblastech bezpečnosti, krizové komunikace a také psychodiagnostika teamu i jednotlivů.",
    "facts": [
     [
      "Formát",
@@ -842,7 +844,7 @@
     ],
     [
      "Výstup",
-     "Psychodiagnostika a rozvoj týmu"
+     "Zvýšení schopnosti správně řešit krizové situace, spolupracovat a předávat si informace."
     ]
    ],
    "blocks": [
@@ -852,9 +854,11 @@
     ],
     [
      "Rozvoj, ne jen zábava",
-     "Součástí je psychodiagnostika a zpětná vazba, se kterou může tým i jednotlivec dál pracovat."
+     "Součástí je také praktické vzdělání v oblastech bezpečnosti, první pomoci, bushcraftu a situační pozornosti."
     ]
-   ]
+   ],
+   "gallery": [],
+   "alts": []
   }
  ],
  "journal_page": {
