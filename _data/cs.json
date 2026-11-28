@@ -674,18 +674,18 @@
    "url": "https://asdfest.cz/",
    "img": "v-asd",
    "card": "asd-web",
-   "when": "27. 10. 2026",
-   "where": "Výstaviště Brno, pavilon G1",
-   "short": "První kariérní festival aerospace & defence v Česku.",
-   "lead": "Aerospace & Defence Career Fest je historicky první veletrh svého druhu v ČR. Propojuje státní i soukromý sektor z vojenského, leteckého, vědeckého a technologického prostředí a nadchne mladou generaci pro kariéru v oboru.",
+   "when": "I. ročník 27. 10. 2026 Brno, II. ročník 3.-5. 11. 2027 Praha",
+   "where": "I. ročník Výstaviště Brno, II. ročník PVA EXPO Praha",
+   "short": "Historicky první kariérní veletrh se zaměřením na aerospace & defence sektor.",
+   "lead": "ASD FEST je historicky první veletrh svého druhu v ČR. Propojuje státní i soukromý sektor z aerospace & defence průmyslu, umožňuje studentům a široké veřejnosti zjistit, kolik příležitostí tento sektor nabízí, pobavit se se zástupci firem i složek osobně a prohlédnout si jejich technologie, výstroj a vybavení na místě. Veletrh také přináší zážitkovou zónu \"Krize nanečisto\" a program panelových diskusí s top experty na bezpečnost, připravenost i vzdělání.",
    "facts": [
     [
-     "Kdy",
-     "27. 10. 2026"
+     "II. ročník",
+     "3.-5. 11. 2026"
     ],
     [
      "Kde",
-     "Výstaviště Brno, pavilon G1"
+     "PVA EXPO Praha"
     ],
     [
      "Vstup",
@@ -711,7 +711,9 @@
     ]
    ],
    "partners_label": "Mezi vystavovateli a partnery",
-   "partners": "OMNIPOL Group, PBS, Policie ČR, Hasičský záchranný sbor ČR, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, Univerzita obrany, VUT Brno, ČVUT, ESA Technology Broker, Forbes a další."
+   "partners": "OMNIPOL Group, PBS, Policie ČR, Hasičský záchranný sbor ČR, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, Univerzita obrany, VUT Brno, ČVUT, ESA Technology Broker, Forbes a další.",
+   "gallery": [],
+   "alts": []
   },
   {
    "slug": "hasobeh",
