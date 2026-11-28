@@ -583,8 +583,8 @@
   },
   {
    "slug": "merchandise",
-   "client": "S partnerem Ellipse",
-   "year": "2025–2026",
+   "client": "od oblečení přes tiskoviny po dárky",
+   "year": "2025–2027",
    "disc": "Experiences",
    "title": "Merch, který se nosí roky",
    "short": "Prémiové firemní předměty, které nekončí v koši.",
@@ -595,11 +595,11 @@
     "Design",
     "Výroba"
    ],
-   "lead": "Není nic horšího než nudný merch a trapné firemní dárky. Spolu s naším partnerem Ellipse tvoříme oblečení a předměty, které nejsou jen reklama, ale mají šmrnc.",
+   "lead": "Není nic horšího než nudný merch a trapné firemní dárky. Tvoříme oblečení, tiskoviny a předměty, které nejsou jen reklama, ale mají šmrnc.",
    "blocks": [
     [
      "Přístup",
-     "Merch navrhujeme jako součást identity, ne jako nosič loga. Materiál, střih a technika (výšivka, ražba, potisk) musí sedět ke značce."
+     "Merch navrhujeme jako součást identity, ne jako nosič loga. Materiál, střih a technika (výšivka, ražba, potisk) musí sedět ke značce. Navrhneme také produkty, které jsou v souladu s vaší značkou a neskončí v šuplíku."
     ],
     [
      "Výsledek",
@@ -617,6 +617,18 @@
     "merch-9",
     "merch-10",
     "merch-11"
+   ],
+   "alts": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ]
   },
   {
