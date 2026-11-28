@@ -470,63 +470,6 @@
    ]
   },
   {
-   "slug": "aero",
-   "client": "Aero Vodochody",
-   "year": "Roční spolupráce",
-   "disc": "Campaigns",
-   "title": "Jak Aero zaujalo mladou generaci",
-   "short": "Roční employer branding: vizuály, stánek, tiskoviny a video.",
-   "img": "aero-5",
-   "card": "w-aero",
-   "role": [
-    "Strategie",
-    "Vizuály",
-    "Stánek",
-    "Tiskoviny",
-    "Video"
-   ],
-   "lead": "Roční employer brandingová spolupráce s cílem zaujmout mladou generaci talentů a přilákat je do leteckého průmyslu a trainee programu Aero Vodochody.",
-   "blocks": [
-    [
-     "Výzva",
-     "Výrobce vojenských letadel hledá novou generaci. Mladí lidé ale o kariéře v letectví často nevědí nebo ji považují za nedosažitelnou."
-    ],
-    [
-     "Přístup",
-     "Navrhli jsme komunikační plán, přenesli brand manuál a hlavní myšlenky kampaně k životu formou brožur, merchandise, videa, audio spotů, stánky na kariérních veletrzích. "
-    ],
-    [
-     "Výstupy",
-     "Stánek na kariérních veletrzích, tiskoviny, originální merchandise, employer brandingové video do VR brýlí, videa a fotky z akcí, zapojení Aero Vodochody do námi pořádaného kariérního veletrhu ASD FEST (Aerospace & Defence Festival)."
-    ]
-   ],
-   "quote": [
-    "Valérie je pro mě skvělý partner v oblasti brandingu. Je to profesionál, který ví, o čem mluví, a vždy dokáže velmi dobře poradit. Projekty, které jsme společně realizovali, dopadly skvěle.",
-    "Petr Kousal",
-    "Aero Vodochody"
-   ],
-   "gallery": [
-    "img/uploads/2026-11/aero-lbkn8s.webp",
-    "aero-2",
-    "aero-1",
-    "aero-3",
-    "aero-5",
-    "aero-6",
-    "aero-7",
-    "img/uploads/2026-11/aero-zanhoz.webp"
-   ],
-   "alts": [
-    "ASD FEST rozhovor do rádia",
-    "Brandované nápoje Aero na stánku",
-    "Stánek Aero s nápisem To dá rozum",
-    "Tiskoviny a merch Aero",
-    "Stánek Aero na veletrhu",
-    "Detail stánku Aero",
-    "Expozice Aero",
-    "ASD FEST"
-   ]
-  },
-  {
    "slug": "socialni-site",
    "client": "SPRÁVA SOCIÁLNÍCH SÍTÍ & TVORBA OBSAHU",
    "year": "2025–2027",
@@ -577,7 +520,7 @@
   {
    "slug": "asd-fest",
    "client": "ASD Fest",
-   "year": "Říjen 2026",
+   "year": "1. ročník 27. 10. 2026, 2. ročník listopad 2027",
    "disc": "Events",
    "title": "První kariérní festival aerospace & defence v Česku",
    "short": "Vlastní festival od nápadu po poslední stánek. Výstaviště Brno, 27. 10. 2026.",
@@ -590,7 +533,7 @@
     "Program",
     "Komunikace"
    ],
-   "lead": "Aerospace & Defence Career Fest jsme vymysleli, postavili a vyprodukovali sami. Na jednom místě propojil státní i soukromý sektor z vojenského, leteckého, vědeckého a technologického prostředí s mladou generací, která o kariéře v oboru teprve přemýšlí.",
+   "lead": "Aerospace & Defence Festival (ASD FEST) jsme vymysleli, postavili a realizovali z vlastní iniciativy, jako samostatný projekt agentury. Veletrh představil studentům a široké veřejnosti pracovní příležitosti ve státních bezpečnostních složkách i v soukromém sektoru. Během celého dne probíhaly panelové diskuse na dvou podiích se zaměřením na bezpečnostní situaci, nové technologie a inovace, tak i osobní kariérní cesty speakerů. Nechyběla expozice techniky a výstroje ani dynamické ukázky a zážitková zóna \"krize nanečisto\", kde si návštěvníci mohli vyzkoušet první pomoc, zabalit si evakuační zavazadlo a mnoho dalšího.",
    "blocks": [
     [
      "Výzva",
@@ -674,6 +617,63 @@
     "merch-9",
     "merch-10",
     "merch-11"
+   ]
+  },
+  {
+   "slug": "aero",
+   "client": "Aero Vodochody",
+   "year": "Roční spolupráce",
+   "disc": "Campaigns",
+   "title": "Jak Aero zaujalo mladou generaci",
+   "short": "Roční employer branding: vizuály, stánek, tiskoviny a video.",
+   "img": "aero-5",
+   "card": "w-aero",
+   "role": [
+    "Strategie",
+    "Vizuály",
+    "Stánek",
+    "Tiskoviny",
+    "Video"
+   ],
+   "lead": "Roční employer brandingová spolupráce s cílem zaujmout mladou generaci talentů a přilákat je do leteckého průmyslu a trainee programu Aero Vodochody.",
+   "blocks": [
+    [
+     "Výzva",
+     "Výrobce vojenských letadel hledá novou generaci. Mladí lidé ale o kariéře v letectví často nevědí nebo ji považují za nedosažitelnou."
+    ],
+    [
+     "Přístup",
+     "Navrhli jsme komunikační plán, přenesli brand manuál a hlavní myšlenky kampaně k životu formou brožur, merchandise, videa, audio spotů, stánky na kariérních veletrzích. "
+    ],
+    [
+     "Výstupy",
+     "Stánek na kariérních veletrzích, tiskoviny, originální merchandise, employer brandingové video do VR brýlí, videa a fotky z akcí, zapojení Aero Vodochody do námi pořádaného kariérního veletrhu ASD FEST (Aerospace & Defence Festival)."
+    ]
+   ],
+   "quote": [
+    "Valérie je pro mě skvělý partner v oblasti brandingu. Je to profesionál, který ví, o čem mluví, a vždy dokáže velmi dobře poradit. Projekty, které jsme společně realizovali, dopadly skvěle.",
+    "Petr Kousal",
+    "Aero Vodochody"
+   ],
+   "gallery": [
+    "img/uploads/2026-11/aero-lbkn8s.webp",
+    "aero-2",
+    "aero-1",
+    "aero-3",
+    "aero-5",
+    "aero-6",
+    "aero-7",
+    "img/uploads/2026-11/aero-zanhoz.webp"
+   ],
+   "alts": [
+    "ASD FEST rozhovor do rádia",
+    "Brandované nápoje Aero na stánku",
+    "Stánek Aero s nápisem To dá rozum",
+    "Tiskoviny a merch Aero",
+    "Stánek Aero na veletrhu",
+    "Detail stánku Aero",
+    "Expozice Aero",
+    "ASD FEST"
    ]
   }
  ],
