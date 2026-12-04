@@ -319,3 +319,5 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .alts img { width: 84px; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; background: var(--beige); }
 .office-pick { display: grid; gap: 1rem; }
 .chip-row { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.photo .ph-n { position: absolute; top: .4rem; left: .4rem; min-width: 1.5rem; text-align: center; background: rgba(20, 20, 20, .72); color: #fff; font-size: .72rem; font-weight: 600; padding: .12rem .4rem; border-radius: 99px; pointer-events: none; }
+.photo:has(.ph-n) img { aspect-ratio: 3/4; object-fit: contain; }

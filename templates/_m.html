@@ -62,7 +62,7 @@
 
 {%- macro work_media(w, sizes='(min-width: 1100px) 56vw, 94vw') -%}
 {%- if w.slug == 'forbes' -%}<span class="wm wm-blue">{{ pic('r-covers', w.title, sizes) }}</span>
-{%- elif w.slug == 'socialni-site' -%}<span class="wm wm-cream wm-cars">{% for k in ('car-skoda-1', 'car-gls-1', 'car-raynet-1') %}<span class="wm-car">{{ pic(k, '' if not loop.first else w.title, '(min-width: 900px) 14vw, 30vw') }}</span>{% endfor %}</span>
+{%- elif w.slug == 'socialni-site' -%}<span class="wm wm-cream wm-cars">{% for k in ((w.sets or [])[:3] | map(attribute='imgs') | map('first') | list or ['car-skoda-1', 'car-gls-1', 'car-raynet-1']) %}<span class="wm-car">{{ pic(k, '' if not loop.first else w.title, '(min-width: 900px) 14vw, 30vw') }}</span>{% endfor %}</span>
 {%- else -%}<span class="wm bw">{{ pic(w.img, w.title, sizes) }}</span>{%- endif -%}
 {%- endmacro -%}
 
@@ -128,11 +128,11 @@
 </section>
 {%- endmacro -%}
 
-{%- macro covers(keys=('kvt','shr','ci','k26'), reader=False, sizes='(min-width: 900px) 18vw, 42vw', mags=()) -%}
+{%- macro covers(items, reader=False, sizes='(min-width: 900px) 18vw, 42vw') -%}
 <div class="covers">
-  {% for k in keys %}
-  {% if reader %}<button type="button" class="cov" data-mag="{{ k }}" data-title="{{ ((mags | selectattr(0, 'equalto', k) | first) or ('', ''))[1] }}" style="--i:{{ loop.index0 }}">{% else %}<span class="cov" style="--i:{{ loop.index0 }}">{% endif %}
-    {{ pic('cover-' ~ k, '', sizes) }}
+  {% for s in items %}
+  {% if reader %}<button type="button" class="cov" data-pages='{{ s.urls | tojson }}' data-title="{{ s.name }}" aria-label="{{ ui.open_mag }}: {{ s.name }}" style="--i:{{ loop.index0 }}">{% else %}<span class="cov" style="--i:{{ loop.index0 }}">{% endif %}
+    {{ pic(s.cover, '', sizes) }}
   {% if reader %}</button>{% else %}</span>{% endif %}
   {% endfor %}
 </div>
@@ -142,7 +142,7 @@
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
   <div class="reader-top">
     <p class="reader-title" id="reader-title"></p>
-    <p class="reader-count"><span class="reader-n">1</span> / 16</p>
+    <p class="reader-count"><span class="reader-n">1</span> / <span class="reader-of">16</span></p>
     <button class="reader-x" type="button" aria-label="{{ ui.close }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
   <div class="reader-stage">

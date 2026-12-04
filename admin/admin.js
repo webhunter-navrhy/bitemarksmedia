@@ -28,6 +28,7 @@ const IC = {
   quote: I('<path d="M7 17c-2 0-3-1.5-3-3.5C4 10 6 7 9 6M17 17c-2 0-3-1.5-3-3.5 0-3.5 2-6.5 5-7.5"/>'),
   layers: I('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),
   spark: I('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+  mag: I('<path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h4"/><path d="M5 3v18"/>'),
   book: I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>'),
   users: I('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.3.3 4 2.2 4.5 5.4"/>'),
   grid: I('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
@@ -168,6 +169,16 @@ function validate() {
       v.slug = s;
     }
   }
+  for (const sp of cz.supplements || []) {
+    if (!String(sp.name || '').trim()) return 'Jedna příloha nemá název.';
+    if (!sp.slug) {
+      let s = slugify(sp.name) || 'priloha';
+      while ((cz.supplements || []).some((x) => x !== sp && x.slug === s)) s = s + '-' + uid();
+      sp.slug = s;
+    }
+    if (!sp.skryt && !SUPP_BUILTIN.includes(sp.slug) && !(sp.pages || []).length) return `Příloha „${sp.name}“ nemá nahrané stránky (nahrajte PDF, nebo ji skryjte).`;
+  }
+  if (!(cz.supplements || []).some((x) => !x.skryt)) return 'Musí zůstat aspoň jedna viditelná příloha.';
   if (!cz.ventures.some((v) => !v.skryt)) return 'V Built by musí zůstat aspoň jeden viditelný projekt.';
   if (cz.work.filter((w) => !w.skryt).length < 4) return 'Na webu musí zůstat aspoň 4 viditelné projekty – úvodní stránka jich ukazuje čtyři.';
   for (const L of [cz, en]) {
@@ -238,8 +249,10 @@ async function compress(file, max = 2000) {
 }
 async function upload(file, hint, max) {
   const { blob } = await compress(file, max);
+  return putBlob(blob, (slugify(hint) || slugify(file.name.replace(/\.[^.]+$/, '')) || 'foto').slice(0, 40));
+}
+async function putBlob(blob, name) {
   const d = new Date();
-  const name = (slugify(hint) || slugify(file.name.replace(/\.[^.]+$/, '')) || 'foto').slice(0, 40);
   const path = `img/uploads/${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}/${name}-${uid()}.webp`;
   S.pending[path] = b64e(await blob.arrayBuffer());
   S.preview[path] = URL.createObjectURL(blob);
@@ -345,6 +358,35 @@ function fAlts(czIt, enIt) {
     return h('div', {}, h('img', { src: imgSrc(k), alt: '' }), t);
   }));
 }
+/** slidy jednoho karuselu (pole klíčů/cest obrázků, bez popisků) */
+function fSlides(arr, o = {}) {
+  const wrap = h('div');
+  const move = (i, j) => { arr.splice(j, 0, arr.splice(i, 1)[0]); bump(); render(); o.on?.(); };
+  const render = () => {
+    const grid = h('div.photos');
+    arr.forEach((k, i) => {
+      grid.append(h('div.photo', {}, h('img', { src: imgSrc(k), alt: '', title: 'Vyměnit obrázek', onclick: () => replace(i) }), o.numbers ? h('span.ph-n', {}, String(i + 1)) : null,
+        h('div.ph-tools', {},
+          h('button.btn.btn-icon.btn-ghost', { type: 'button', title: 'Posunout dopředu', 'aria-label': 'Posunout dopředu', disabled: i === 0, onclick: () => move(i, i - 1), html: IC.left }),
+          h('button.btn.btn-icon.btn-ghost', { type: 'button', title: 'Smazat obrázek', 'aria-label': 'Smazat obrázek', onclick: async () => { if (await confirmDlg('Smazat obrázek?', 'Obrázek zmizí z karuselu (po uložení).')) { arr.splice(i, 1); bump(); render(); o.on?.(); } }, html: IC.trash }),
+          h('button.btn.btn-icon.btn-ghost', { type: 'button', title: 'Posunout dozadu', 'aria-label': 'Posunout dozadu', disabled: i === arr.length - 1, onclick: () => move(i, i + 1), html: IC.right }))));
+    });
+    grid.append(h('button.photo-add', { type: 'button', html: IC.upload + '<span>Nahrát obrázky<br><small>můžete vybrat víc najednou</small></span>', onclick: async () => {
+      const fs = await filePick(true); let n = 0;
+      for (const f of fs) { try { arr.push(await upload(f, o.name || 'karusel', o.max)); n++; } catch (er) { toast('Obrázek se nepodařilo načíst', er.message, 'err'); } }
+      if (n) { bump(); render(); o.on?.(); toast(n === 1 ? 'Obrázek přidán' : `Přidáno ${n} obrázků`, 'Uložte změny.'); }
+    } }));
+    grid.append(h('button.photo-add', { type: 'button', html: IC.image + '<span>Vybrat z obrázků na webu</span>', onclick: async () => { const p = await pickFromLibrary(); if (p) { arr.push(p); bump(); render(); o.on?.(); } } }));
+    wrap.replaceChildren(grid);
+  };
+  const replace = async (i) => {
+    const r = await modal({ title: 'Vyměnit obrázek', body: '<p>Nahrajte nový obrázek, nebo vyberte některý z těch, které už na webu jsou.</p>', actions: [{ label: 'Zrušit', value: null }, { label: 'Vybrat z webu', value: 'lib' }, { label: 'Nahrát nový', cls: 'btn-primary', value: 'up' }] });
+    if (r === 'lib') { const p = await pickFromLibrary(); if (p) { arr[i] = p; bump(); render(); o.on?.(); } }
+    if (r === 'up') { const [f] = await filePick(false); if (f) { try { arr[i] = await upload(f, o.name || 'karusel', o.max); bump(); render(); o.on?.(); } catch (er) { toast('Obrázek se nepodařilo načíst', er.message, 'err'); } } }
+  };
+  render();
+  return wrap;
+}
 /** seznam položek s rozbalováním, řazením a mazáním */
 function fList(arr, o) {
   const wrap = h('div');
@@ -426,7 +468,7 @@ function enCreateBtn(key, cz, after) {
   return h('div', {}, note('Tato položka zatím nemá anglickou verzi – na anglickém webu se ukáže česky.'),
     h('button.btn.btn-primary.btn-sm', { type: 'button', html: IC.plus + 'Vytvořit anglickou verzi', onclick: () => {
       if (key === 'work') ensureSlug(cz, S.D.cs.work);
-      const e = clone(cz); ['gallery', 'img', 'card', 'sets', 'skryt'].forEach((k) => delete e[k]);
+      const e = clone(cz); ['gallery', 'img', 'card', 'sets', 'pages', 'skryt'].forEach((k) => delete e[k]);
       S.D.en[key].push(e); bump(); after();
     } }));
 }
@@ -434,7 +476,7 @@ function enCreateBtn(key, cz, after) {
 /* ---------------------------------------------------------------- pohledy */
 const NAV = [
   ['', 'Přehled', 'home'], ['poptavky', 'Poptávky', 'inbox'], ['-'],
-  ['uvod', 'Úvodní stránka', 'text', 'cs'], ['prace', 'Projekty', 'work', 'cs'], ['pribehy', 'Příběhy klientů', 'story', 'cs'],
+  ['uvod', 'Úvodní stránka', 'text', 'cs'], ['prace', 'Projekty', 'work', 'cs'], ['prilohy', 'Přílohy', 'mag', 'cs'], ['pribehy', 'Příběhy klientů', 'story', 'cs'],
   ['reference', 'Reference', 'quote', 'cs'], ['sluzby', 'Služby', 'layers', 'cs'], ['built', 'Built by', 'spark', 'cs'],
   ['journal', 'Journal', 'book', 'cs'], ['onas', 'O nás a kancelář', 'users', 'cs'], ['partneri', 'Spolupracujeme s (loga)', 'grid', 'partneri'],
   ['kontakty', 'Kontakty', 'phone', 'spolecne'], ['seo', 'Vyhledávače', 'search', 'cs'], ['-'],
@@ -442,7 +484,7 @@ const NAV = [
 ];
 
 function vDash() {
-  const tiles = [['poptavky', 'Poptávky', 'inbox', 'Zprávy z kontaktního formuláře'], ['prace', 'Projekty', 'work', 'Case studies, fotky, pořadí'], ['reference', 'Reference', 'quote', 'Citace klientů'],
+  const tiles = [['poptavky', 'Poptávky', 'inbox', 'Zprávy z kontaktního formuláře'], ['prace', 'Projekty', 'work', 'Case studies, fotky, pořadí'], ['prilohy', 'Přílohy', 'mag', 'Nové přílohy ve Forbes (PDF)'], ['reference', 'Reference', 'quote', 'Citace klientů'],
     ['built', 'Built by', 'spark', 'ASD Fest, Hasoběh a další'], ['journal', 'Journal', 'book', 'Články na úvodní stránce'], ['partneri', 'Spolupracujeme s', 'grid', 'Loga partnerů a klientů']]
     .map(([id, label, ic, sub]) => h('a.tile', { href: '#/' + id }, h('span', { html: IC[ic] }), h('b', {}, label), h('small', {}, sub)));
   const newBox = h('div');
@@ -546,8 +588,17 @@ function vPrace() {
           return build();
         }
         el.append(fCheck(w, 'skryt', 'Skrýt na webu (projekt zatím nebude vidět)', r), ...workTexts(w, r), subH('Fotky'));
-        if (w.slug === 'forbes') el.append(note('Tento projekt ukazuje titulní strany a listovatelné přílohy – ty vám rádi vyměníme, stačí poslat PDF.'));
-        else if (w.slug === 'socialni-site') el.append(note('Tento projekt ukazuje karusely ze sociálních sítí – nové vám rádi doplníme, stačí poslat obrázky.'));
+        if (w.slug === 'forbes') el.append(note('Tento projekt ukazuje první čtyři přílohy ze sekce <a href="#/prilohy">Přílohy</a> – tam nahrajete novou.'));
+        else if (w.slug === 'socialni-site') {
+          w.sets = (w.sets || []).map((st) => (Array.isArray(st) ? { name: st[1], imgs: [1, 2, 3].map((n) => `car-${st[0]}-${n}`) } : st));
+          el.append(note('Každý karusel má název (třeba klient) a obrázky v pořadí, jak jdou za sebou. Obrázky se na webu oříznou na výšku 4 : 5, na kartě projektu se ukážou první obrázky prvních tří karuselů.'),
+            fList(w.sets, {
+              title: (st) => st.name, sub: (st) => { const n = (st.imgs || []).length; return n === 1 ? '1 obrázek' : n >= 2 && n <= 4 ? `${n} obrázky` : `${n} obrázků`; },
+              thumb: (st) => (st.imgs || [])[0], addLabel: 'Přidat karusel', empty: 'Zatím tu není žádný karusel.',
+              make: () => ({ name: 'Nový karusel', imgs: [] }),
+              body: (st, sel, sr) => { st.imgs = st.imgs || []; sel.append(fText(st, 'name', 'Název karuselu', { on: sr }), h('div.field', {}, h('span', {}, 'Obrázky'), fSlides(st.imgs, { name: 'karusel', on: sr }))); },
+            }));
+        }
         else {
           el.append(fImg(w, 'img', 'Hlavní fotka (na kartě projektu' + (SPECIAL.includes(w.slug) ? ')' : ' a nahoře na stránce)'), { on: r, name: w.slug || w.title }));
           el.append(h('div.field', {}, h('span', {}, 'Fotogalerie'), fGallery(w, enOf('work', w), { name: w.slug || 'projekt' }), h('small', {}, PHOTO_HINT[w.slug] || 'Galerie se ukáže pod textem projektu.')));
@@ -560,6 +611,95 @@ function vPrace() {
         el.append(h('p.hint', {}, w.slug ? `Stránka: ${new URL(CFG.site, location.href).href}prace/${w.slug}/` : 'Adresa stránky se vytvoří z nadpisu při uložení.'));
       },
     }));
+}
+
+/* ---------------------------------------------------------------- přílohy */
+const SUPP_BUILTIN = ['genz', 'kvt', 'shr', 'ci', 'k26'];
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+let pdfjsLib = null;
+/** PDF → obrázky stránek (WebP, šířka 1200 px); dvoustrany na šířku se rozdělí na dvě stránky */
+async function pdfToPages(file, onProg) {
+  if (!pdfjsLib) { pdfjsLib = await import(PDFJS + 'pdf.min.mjs'); pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; }
+  const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const out = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    onProg?.(i, doc.numPages);
+    const pg = await doc.getPage(i);
+    const v1 = pg.getViewport({ scale: 1 });
+    const spread = v1.width > v1.height * 1.15;
+    const vp = pg.getViewport({ scale: (spread ? 2400 : 1200) / v1.width });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+    const parts = spread ? [0, 1].map((k) => { const half = document.createElement('canvas'); half.width = Math.floor(c.width / 2); half.height = c.height; half.getContext('2d').drawImage(c, -k * half.width, 0); return half; }) : [c];
+    for (const part of parts) {
+      const b = await new Promise((r) => part.toBlob(r, 'image/webp', 0.86));
+      if (!b || b.type !== 'image/webp') throw new Error('Tento prohlížeč neumí stránky převést. Zkuste prosím Chrome, Safari nebo Edge.');
+      out.push(b);
+    }
+    pg.cleanup(); c.width = c.height = 0;
+  }
+  return out;
+}
+function vPrilohy() {
+  const cz = S.D.cs.supplements = S.D.cs.supplements || [];
+  S.D.en.supplements = S.D.en.supplements || [];
+  const en = EN();
+  const P = T().supplements_page;
+  const thumb = (sp) => (sp.pages || [])[0] || (SUPP_BUILTIN.includes(sp.slug) ? `img/pages/${sp.slug}-01.webp` : '');
+  view('Přílohy', 'Přílohy ve Forbes, které si návštěvníci prolistují na stránce Přílohy. Pořadí zde = pořadí na webu: první je velká jako nejnovější, první čtyři se ukazují i u projektu Forbes.',
+    langBar(),
+    en ? note('<b>English:</b> překládáte název a popis. Pořadí, stránky a skrytí se nastavují v české verzi a platí pro oba jazyky.') : null,
+    fList(cz, {
+      title: (sp) => (en ? enOf('supplements', sp)?.name || sp.name : sp.name) + (sp.skryt ? ' · skrytá' : ''),
+      sub: (sp) => { const n = (sp.pages || []).length || (SUPP_BUILTIN.includes(sp.slug) ? 16 : 0); return [sp.date, n ? `${n} ${plural(n, 'stránka', 'stránky', 'stránek')}` : 'bez stránek'].filter(Boolean).join(' · '); },
+      thumb, noSort: en, noDelete: en,
+      addLabel: en ? null : 'Přidat přílohu', empty: 'Zatím tu není žádná příloha.',
+      make: en ? null : () => ({ slug: '', skryt: true, name: 'Nová příloha', date: '', desc: '', pages: [] }),
+      onDelete: (sp) => { const e = enOf('supplements', sp); if (e) S.D.en.supplements.splice(S.D.en.supplements.indexOf(e), 1); },
+      body: (sp, el, r) => {
+        const texts = (o) => [fText(o, 'name', 'Název přílohy', { on: r, ph: 'Gen Z Edition' }), fText(o, 'date', 'Vydání (nepovinné)', { ph: en ? 'December 2026' : 'prosinec 2026', on: r }), fText(o, 'desc', 'Krátký popis', { multi: true, rows: 3 })];
+        if (en) {
+          const build = () => {
+            const e = enOf('supplements', sp);
+            if (!e && !sp.slug) return el.replaceChildren(note('Příloha ještě nebyla uložena – nejdřív v české verzi klikněte na Uložit změny.'));
+            el.replaceChildren(...(e ? texts(e) : [enCreateBtn('supplements', sp, build)]));
+          };
+          return build();
+        }
+        sp.pages = sp.pages || [];
+        const pagesBox = h('div');
+        const prog = h('small');
+        const drawPages = () => pagesBox.replaceChildren(fSlides(sp.pages, { name: (sp.slug || slugify(sp.name) || 'priloha') + '-str', max: 1600, numbers: true, on: r }));
+        const pdfBtn = h('button.btn.btn-primary.btn-sm', { type: 'button', html: IC.upload + 'Nahrát PDF', onclick: async () => {
+          const inp = h('input', { type: 'file', accept: 'application/pdf,.pdf', hidden: true });
+          document.body.append(inp);
+          const f = await new Promise((res) => { inp.onchange = () => res(inp.files[0]); inp.click(); setTimeout(() => res(null), 600000); });
+          inp.remove(); if (!f) return;
+          if (sp.pages.length && !(await confirmDlg('Nahradit stránky?', 'Stávající stránky přílohy se nahradí stránkami z PDF (po uložení).', 'Nahradit'))) return;
+          pdfBtn.disabled = true;
+          try {
+            const blobs = await pdfToPages(f, (i, n) => { prog.textContent = `Připravuji stránku ${i} z ${n}…`; });
+            const base = (sp.slug || slugify(sp.name) || 'priloha').slice(0, 30) + '-str';
+            const paths = [];
+            for (const b of blobs) paths.push(await putBlob(b, base));
+            sp.pages.splice(0, sp.pages.length, ...paths);
+            bump(); drawPages(); r();
+            prog.textContent = '';
+            toast(`Připraveno ${paths.length} ${plural(paths.length, 'stránka', 'stránky', 'stránek')}`, 'Zkontrolujte pořadí a uložte změny.', 'ok');
+          } catch (er) { prog.textContent = ''; toast('PDF se nepodařilo načíst', er.message || String(er), 'err'); }
+          finally { pdfBtn.disabled = false; }
+        } });
+        drawPages();
+        el.append(fCheck(sp, 'skryt', 'Skrýt na webu (příloha zatím nebude vidět)', r), ...texts(sp), subH('Stránky'),
+          SUPP_BUILTIN.includes(sp.slug) && !sp.pages.length ? note('Tahle příloha už na webu má svých 16 stránek. Když nahrajete PDF, nahradí je.') : null,
+          h('div', { style: 'display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem' }, pdfBtn, prog),
+          h('p.hint', {}, 'Stránky jdou v pořadí, v jakém se listují. První stránka je obálka. Jednotlivé stránky můžete i vyměnit, přidat nebo smazat.'),
+          pagesBox);
+        [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.textContent === 'null') n.remove(); });
+      },
+    }),
+    card('Úvod stránky Přílohy', null, ...fields(P, [['kicker', 'Štítek'], ['h1', 'Nadpis', 't', ACC], ['lead', 'Text', 'm'], ['new_label', 'Štítek u nejnovější přílohy'], ['more_title', 'Nadpis „Další přílohy“'], ['all_link', 'Odkaz u projektu Forbes']])));
 }
 
 /* ---------------------------------------------------------------- příběhy klientů */
@@ -723,7 +863,7 @@ function vKontakty() {
 /* ---------------------------------------------------------------- vyhledávače */
 function vSeo() {
   const L = T();
-  const pages = [['home', 'Úvodní stránka'], ['services_page', 'Co děláme'], ['work_page', 'Práce'], ['built_page', 'Built by'], ['journal_page', 'Journal'], ['partners_page', 'Spolupracujeme s'], ['about', 'O nás'], ['contact', 'Kontakt']];
+  const pages = [['home', 'Úvodní stránka'], ['services_page', 'Co děláme'], ['work_page', 'Práce'], ['supplements_page', 'Přílohy'], ['built_page', 'Built by'], ['journal_page', 'Journal'], ['partners_page', 'Spolupracujeme s'], ['about', 'O nás'], ['contact', 'Kontakt']];
   view('Vyhledávače', 'Titulek a popis, které Google ukazuje ve výsledcích hledání a sítě při sdílení odkazu. Titulek ideálně do 60 znaků, popis 120–160 znaků. Podstránky projektů a služeb berou titulek z nadpisu a popis z úvodního textu.',
     langBar(),
     ...pages.map(([k, t]) => { const cnt = h('small'); const P = L[k]; const upd = () => { cnt.textContent = `Titulek ${String(P.title || '').length} znaků · popis ${String(P.description || '').length} znaků`; }; upd();
@@ -733,6 +873,7 @@ function vSeo() {
 function vNapoveda() {
   view('Návod', null,
     card('Nový projekt', null, h('div.help', { html: '<ol><li>Otevřete <b>Projekty</b> a dole klikněte na <b>Přidat projekt</b>.</li><li>Vyplňte nadpis, klienta, perex a bloky příběhu. Nahrajte hlavní fotku a galerii (můžete vybrat víc fotek najednou).</li><li>Až bude hotový, odškrtněte <b>Skrýt na webu</b> a dole klikněte na <b>Uložit změny</b>.</li><li>Přepněte nahoře na <b>English</b>, rozklikněte projekt a klikněte na <b>Vytvořit anglickou verzi</b> – pak přeložte texty.</li></ol>' })),
+    card('Nová příloha', null, h('div.help', { html: '<ol><li>Otevřete <b>Přílohy</b> a dole klikněte na <b>Přidat přílohu</b>.</li><li>Vyplňte název, datum vydání a krátký popis.</li><li>Klikněte na <b>Nahrát PDF</b> a vyberte PDF přílohy – stránky se z něj připraví samy (dvoustrany se rozdělí). Jde to i po jednotlivých obrázcích.</li><li>Odškrtněte <b>Skrýt na webu</b> a uložte změny. První příloha v seznamu je na stránce Přílohy velká jako nejnovější a první čtyři jsou i u projektu Forbes.</li><li>Pro anglický web přepněte na <b>English</b> a přeložte název a popis.</li></ol>' })),
     card('Pořadí projektů', null, h('div.help', { html: '<ol><li>V <b>Projektech</b> měníte pořadí šipkami nahoru a dolů.</li><li>První čtyři viditelné projekty jsou i na úvodní stránce – první dva velké, další dva jako dlaždice.</li></ol>' })),
     card('Nový projekt v Built by', null, h('div.help', { html: '<ol><li>Otevřete <b>Built by</b> a dole klikněte na <b>Přidat projekt</b>.</li><li>Vyplňte název a texty, nahrajte logo, fotku dlaždice a případně galerii.</li><li>Odškrtněte <b>Skrýt na webu</b> a uložte změny.</li></ol>' })),
     card('Zvýraznění v nadpisech', null, h('div.help', { html: '<p>Slova mezi hvězdičkami se na webu zvýrazní barvou. Například <code>Obsah, u kterého se *přestane scrollovat.*</code></p>' })),
@@ -781,7 +922,7 @@ function updateSavebar() {
   bar.querySelector('span').textContent = S.saving ? 'Ukládám…' : `Neuložené změny: ${keys.map((k) => LABEL[k]).join(', ')}`;
   bar.querySelectorAll('button').forEach((b) => { b.disabled = S.saving; });
 }
-const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, prace: vPrace, pribehy: vPribehy, reference: vReference, sluzby: vSluzby, built: vBuilt, journal: vJournal, onas: vOnas, partneri: vPartneri, kontakty: vKontakty, seo: vSeo, napoveda: vNapoveda, nastaveni: vSettings };
+const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, prace: vPrace, prilohy: vPrilohy, pribehy: vPribehy, reference: vReference, sluzby: vSluzby, built: vBuilt, journal: vJournal, onas: vOnas, partneri: vPartneri, kontakty: vKontakty, seo: vSeo, napoveda: vNapoveda, nastaveni: vSettings };
 function route() {
   const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
   (VIEWS[id] || vDash)(arg);

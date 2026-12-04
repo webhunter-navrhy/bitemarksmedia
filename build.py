@@ -31,6 +31,7 @@ SITE_URL = SITE["url"]
 
 # klíč -> (zdroj v assets/src, šířky, ořez)
 IMAGES = {
+    "cover-genz": ("genz-str-01.webp", [480, 900], None),
     "cover-kvt": ("kvt-str-01.webp", [480, 900], None),
     "cover-shr": ("shr-str-01.webp", [480, 900], None),
     "cover-ci": ("str-01.webp", [480, 900], None),
@@ -91,7 +92,7 @@ OFFICE = {"of-atrium": "ct-NR7_12.jpg", "of-atrium2": "ct-Namesti_Republiky_7_Ch
           "of-kitchen": "ct-NR7_5.jpg", "of-meet": "ct-NR7_6.jpg"}
 for k, f in OFFICE.items():
     IMAGES[k] = (f"office/{f}", [640, 1200, 1800], None)
-MAGS = {"kvt": "kvt-str", "shr": "shr-str", "ci": "str", "k26": "forbes-str"}
+MAGS = {"genz": "genz-str", "kvt": "kvt-str", "shr": "shr-str", "ci": "str", "k26": "forbes-str"}
 
 # vizuální výplň hlavní plochy u disciplín (obsahová data jsou v content.py)
 SERVICE_MEDIA = {
@@ -114,7 +115,7 @@ SERVICE_COLLAGE = {
 
 
 UPLOAD = re.compile(r"^img/uploads/[\w./-]+\.(webp|jpe?g|png)$")
-SHARED = {"work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "logo_img", "tile", "url"),
+SHARED = {"supplements": ("pages",), "work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "logo_img", "tile", "url"),
           "services": ("img", "work")}
 
 
@@ -136,6 +137,10 @@ def load_data():
             return key
         return o
     cz, en = walk(cz), walk(en)
+    for s in cz.get("supplements") or []:  # stránky příloh: větší šířky kvůli čtení
+        for k in s.get("pages") or []:
+            if k in IMAGES:
+                IMAGES[k] = (IMAGES[k][0], [480, 1000, 1400], None)
 
     def fix(items):
         out = []
@@ -144,17 +149,28 @@ def load_data():
                 continue
             g = it.get("gallery") or []
             g = [k for k in g if k]
+            if "sets" in it:  # karusely: staré [klíč, název] i nové {name, imgs}
+                ss = []
+                for st in it.get("sets") or []:
+                    if isinstance(st, list) and len(st) == 2:
+                        st = {"name": st[1], "imgs": [f"car-{st[0]}-{n}" for n in (1, 2, 3)]}
+                    if not isinstance(st, dict) or st.get("skryt"):
+                        continue
+                    imgs = [k for k in (st.get("imgs") or []) if k and k in IMAGES]
+                    if imgs:
+                        ss.append({"name": st.get("name") or "", "imgs": imgs})
+                it["sets"] = ss
             if "gallery" in it:
                 it["gallery"] = g
                 al = list(it.get("alts") or [])
                 it["alts"] = (al + [""] * len(g))[:len(g)]
             out.append(it)
         return out
-    for key in ("work", "ventures"):
-        cz[key] = fix(cz[key])
+    for key in ("work", "ventures", "supplements"):
+        cz[key] = fix(cz.get(key) or [])
     if en:
         for key, shared in SHARED.items():
-            by = {x.get("slug"): x for x in en.get(key, [])}
+            by = {x.get("slug"): x for x in en.get(key) or []}
             merged = []
             for c in cz[key]:
                 e = by.get(c["slug"])
@@ -299,6 +315,15 @@ def acc(text: str) -> Markup:
     return Markup("".join(str(escape(p)) if i % 2 == 0 else f"<em>{escape(p)}</em>" for i, p in enumerate(parts)))
 
 
+def lead_split(text: str):
+    """dlouhý úvod -> (první věta, zbytek); krátký nechá celý"""
+    t = str(text or "").strip()
+    if len(t) < 220:
+        return [t, ""]
+    m = re.search(r"(?<=.{40}[.!?])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ„\"])", t)
+    return [t[:m.start()], t[m.end():]] if m else [t, ""]
+
+
 def nbsp(html: str) -> str:
     """nezlomitelná mezera po jednopísmenných předložkách a spojkách (jen text mimo tagy)"""
     return re.sub(r"(>[^<]*)", lambda m: re.sub(r"(?<=[\s(])([kKsSvVzZoOuUaAiI]) (?=\S)", "\\1\u00a0", m.group(1)), html)
@@ -332,6 +357,23 @@ def main():
             if key not in VLOGO:
                 VLOGO[key] = venture_logo_upload(v.get("logo_img") or "", v["slug"]) or f'<span class="vname">{escape(v.get("name") or "")}</span>'
             v["logo"] = key
+    # přílohy: obálka + adresy stránek pro čtečku (nahrané z administrace, nebo vestavěné assets/pages)
+    SUPP_KEYS = set()
+    for L in (CZ, EN or {}):
+        out = []
+        for s in L.get("supplements") or []:
+            ks = [k for k in (s.get("pages") or []) if k in IMG]
+            if ks:
+                SUPP_KEYS.update(ks)
+                urls = [f"{BASE}img/{k}-{IMG[k]['w'][-1]}.webp?v={IMG[k]['v']}" for k in ks]
+                cover = ks[0]
+            elif s.get("slug") in MAGS:
+                urls = [f"{BASE}img/pages/{s['slug']}-{i:02d}.webp?v={pages_v}" for i in range(1, 17)]
+                cover = "cover-" + s["slug"]
+            else:
+                continue
+            out.append({**s, "cover": cover, "urls": urls})
+        L["supplements"] = out
     files = {}
     for f in ("style.css", "app.js", "uvod.css", "uvod.js"):
         b = (ROOT / f).read_bytes(); (DIST / f).write_bytes(b); files[f] = h(b)
@@ -341,6 +383,7 @@ def main():
 
     env = Environment(loader=FileSystemLoader(str(ROOT / "templates")), autoescape=True, trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.do"])
     env.filters["acc"] = acc
+    env.filters["lead_split"] = lead_split
     c = COMMON
     langs = [(CZ, "")] + ([(EN, "en/")] if EN else [])
     count = 0
@@ -378,6 +421,7 @@ def main():
         VV = t["ventures"]
         for i, v in enumerate(VV):
             page("venture.html", f"built-by/{v['slug']}", v=v, nxt=VV[(i + 1) % len(VV)])
+        page("supplements.html", "prilohy")
         page("journal.html", "journal")
         page("partners.html", "spolupracujeme")
         page("about.html", "o-nas")
@@ -391,7 +435,7 @@ def main():
         ix.write_text(ix.read_text().replace("__V_ACSS__", h((adm / "admin.css").read_bytes())).replace("__V_AJS__", h((adm / "admin.js").read_bytes())))
         lib = [{"k": k, "src": f"img/{k}-{v['w'][0]}.webp?v={v['v']}"} for k, v in IMG.items()
                if not k.startswith(("aero-poster", "p-", "cover-", "u-")) and k not in ("asd-web",)]
-        lib = [{"k": k, "src": f"img/{k}-{v['w'][0]}.webp?v={v['v']}"} for k, v in IMG.items() if k.startswith("u-")] + lib
+        lib = [{"k": k, "src": f"img/{k}-{v['w'][0]}.webp?v={v['v']}"} for k, v in IMG.items() if k.startswith("u-") and k not in SUPP_KEYS] + lib
         (DIST / "admin" / "images.json").write_text(json.dumps(lib, ensure_ascii=False))
     up = ROOT / "img" / "uploads"
     if up.exists():

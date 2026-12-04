@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% import '_m.html' as m with context %}
+{% set P = t.supplements_page %}
+{% set SS = t.supplements %}
+{% block title %}{{ P.title }}{% endblock %}
+{% block description %}{{ P.description }}{% endblock %}
+{% block main %}
+{{ m.page_hero(P.kicker, P.h1, P.lead, [('', NAV.prilohy)]) }}
+{% if SS %}
+<section class="sec sec-top supp-sec" aria-label="{{ P.kicker }}">
+  <div class="wrap">
+    {% set f = SS[0] %}
+    <div class="supp-feat">
+      <button type="button" class="supp-cover" data-pages='{{ f.urls | tojson }}' data-title="{{ f.name }}" aria-label="{{ ui.open_mag }}: {{ f.name }}">{{ m.pic(f.cover, '', '(min-width: 960px) 34vw, 72vw') }}</button>
+      <div class="supp-feat-copy">
+        <p class="lbl">{{ P.new_label }}{% if f.date %} · {{ f.date }}{% endif %}</p>
+        <h2 class="supp-feat-t">{{ f.name }}</h2>
+        {% if f.desc %}<p class="supp-feat-d">{{ f.desc }}</p>{% endif %}
+        <button type="button" class="btn btn-gloss" data-pages='{{ f.urls | tojson }}' data-title="{{ f.name }}"><span>{{ ui.open_mag }}</span>{{ m.arrow() }}</button>
+      </div>
+    </div>
+    {% if SS | length > 1 %}
+    <h2 class="supp-more-t">{{ P.more_title }}</h2>
+    <ul class="supp-grid" role="list">
+      {% for s in SS[1:] %}
+      <li><button type="button" class="supp-item" data-pages='{{ s.urls | tojson }}' data-title="{{ s.name }}">
+        <span class="supp-item-cov">{{ m.pic(s.cover, '', '(min-width: 960px) 22vw, 44vw') }}</span>
+        {% if s.date %}<span class="lbl supp-item-date">{{ s.date }}</span>{% endif %}
+        <span class="mag-name">{{ s.name }}</span>{% if s.desc %}<span class="mag-d">{{ s.desc }}</span>{% endif %}<span class="mag-open">{{ ui.open_mag }} {{ m.arrow() }}</span>
+      </button></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{{ m.cta() }}
+{% endblock %}
+{% block after %}{{ m.reader() }}{% endblock %}

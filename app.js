@@ -24,7 +24,7 @@
 
   /* jemné odhalení při scrollu */
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".shead, .intro-big, .intro-side, .logos-wrap, .svc, .case, .wtile, .bigq:not(.qslide), .qcar, .pwall-head, .pgroup, .office-head, .of, .of-map, .oi, .built-head, .vrows li, .phil-img, .phil-copy, .person, .post, .row, .items li, .block, .vtile, .member, .qlist figure, .story-photo, .story-copy, .phero-img, .gal figure, .set, .mag, .areas li, .more li");
+    const els = $$(".shead, .intro-big, .intro-side, .logos-wrap, .svc, .case, .wtile, .bigq:not(.qslide), .qcar, .pwall-head, .pgroup, .office-head, .of, .of-map, .oi, .built-head, .vrows li, .phil-img, .phil-copy, .person, .post, .row, .items li, .supp-feat, .supp-grid li, .block, .vtile, .member, .qlist figure, .story-photo, .story-copy, .phero-img, .gal figure, .set, .mag, .areas li, .more li");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => {
       const r = el.getBoundingClientRect();
@@ -114,10 +114,10 @@
   const reader = $("#reader");
   if (reader) {
     const ra = $(".reader-a"), rb = $(".reader-b"), rn = $(".reader-n"), rt = $(".reader-title");
-    const prev = $(".reader-prev"), next = $(".reader-next"), N = 16;
-    let mag = null, page = 1, lastFocus = null;
+    const prev = $(".reader-prev"), next = $(".reader-next"), rof = $(".reader-of");
+    let P = [], N = 0, page = 1, lastFocus = null;
     const single = () => !desk.matches;
-    const src = p => `${BMM.base}img/pages/${mag}-${String(p).padStart(2, "0")}.webp?v=${BMM.pagesV}`;
+    const src = p => P[p - 1];
     const render = () => {
       const sp = $(".reader-spread"); sp.style.animation = "none"; void sp.offsetWidth; sp.style.animation = "";
       ra.src = src(page); ra.alt = `${rt.textContent} – ${BMM.page} ${page}`;
@@ -135,9 +135,9 @@
       else page = page <= 3 ? 1 : page - 2;
       render();
     };
-    const openR = (key, title) => { mag = key; page = 1; rt.textContent = title; lastFocus = document.activeElement; reader.hidden = false; document.documentElement.style.overflow = "hidden"; render(); $(".reader-x").focus(); };
+    const openR = (pages, title) => { P = pages; N = pages.length; page = 1; if (rof) rof.textContent = N; rt.textContent = title; lastFocus = document.activeElement; reader.hidden = false; document.documentElement.style.overflow = "hidden"; render(); $(".reader-x").focus(); };
     const closeR = () => { reader.hidden = true; document.documentElement.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
-    $$("[data-mag]").forEach(b => b.addEventListener("click", () => openR(b.dataset.mag, b.dataset.title)));
+    $$("[data-pages]").forEach(b => b.addEventListener("click", () => { let ps = []; try { ps = JSON.parse(b.dataset.pages); } catch (e) {} if (ps.length) openR(ps, b.dataset.title); }));
     $(".reader-x").addEventListener("click", closeR);
     prev.addEventListener("click", () => go(-1));
     next.addEventListener("click", () => go(1));

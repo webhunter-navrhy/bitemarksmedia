@@ -16,6 +16,10 @@
     "Práce"
    ],
    [
+    "prilohy",
+    "Přílohy"
+   ],
+   [
     "built-by",
     "Built by"
    ],
@@ -473,26 +477,46 @@
     ]
    ],
    "sets": [
-    [
-     "skoda",
-     "Škoda Group"
-    ],
-    [
-     "gls",
-     "GLS"
-    ],
-    [
-     "raynet",
-     "Raynet"
-    ],
-    [
-     "arf",
-     "ARF"
-    ],
-    [
-     "brunch",
-     "Sales Brunch"
-    ]
+    {
+     "name": "Škoda Group",
+     "imgs": [
+      "car-skoda-1",
+      "car-skoda-2",
+      "car-skoda-3"
+     ]
+    },
+    {
+     "name": "GLS",
+     "imgs": [
+      "car-gls-1",
+      "car-gls-2",
+      "car-gls-3"
+     ]
+    },
+    {
+     "name": "Raynet",
+     "imgs": [
+      "car-raynet-1",
+      "car-raynet-2",
+      "car-raynet-3"
+     ]
+    },
+    {
+     "name": "ARF",
+     "imgs": [
+      "car-arf-1",
+      "car-arf-2",
+      "car-arf-3"
+     ]
+    },
+    {
+     "name": "Sales Brunch",
+     "imgs": [
+      "car-brunch-1",
+      "car-brunch-2",
+      "car-brunch-3"
+     ]
+    }
    ]
   },
   {
@@ -689,7 +713,7 @@
    "facts": [
     [
      "II. ročník",
-     "3.-5. 11. 2026"
+     "3.–5. 11. 2027"
     ],
     [
      "Kde",
@@ -1150,5 +1174,52 @@
   "f_subject": "Poptávka z webu",
   "direct": "Přímý kontakt",
   "where": "Kde nás najdete"
- }
+ },
+ "supplements_page": {
+  "title": "Přílohy — Bite Marks Media",
+  "description": "Prémiové přílohy, které Bite Marks Media připravuje pro Forbes: Generace Z, Kariéra v technologiích, Strategické HR, Česko inspiruje a Kariéra 2026. Prolistujte si je online.",
+  "kicker": "Přílohy ve Forbes",
+  "h1": "Prolistujte si naše přílohy.",
+  "lead": "Prémiový obsah, který jsme připravili pro naše klienty v rámci spolupráce s Forbes – a který skutečně funguje. Prolistujte si přílohy a přesvědčte se sami.",
+  "new_label": "Nejnovější příloha",
+  "more_title": "Další přílohy",
+  "all_link": "Všechny přílohy"
+ },
+ "supplements": [
+  {
+   "slug": "genz",
+   "name": "Generace Z",
+   "date": "",
+   "desc": "Generace Z dnes stojí na manažerských pozicích, rozhoduje a podílí se na vizích známých českých společností. Inspirujte se jejich příběhy.",
+   "pages": []
+  },
+  {
+   "slug": "kvt",
+   "name": "Kariéra v technologiích",
+   "date": "",
+   "desc": "Příloha o tom, kde stojí za to být a kde se tvoří budoucnost. Seznamte se s předními technologickými zaměstnavateli.",
+   "pages": []
+  },
+  {
+   "slug": "shr",
+   "name": "Strategické HR",
+   "date": "",
+   "desc": "Specializovaná příloha o světě HR: optimalizace, digitalizace, péče o zaměstnance, benefity a mnoho dalšího.",
+   "pages": []
+  },
+  {
+   "slug": "ci",
+   "name": "Česko inspiruje",
+   "date": "",
+   "desc": "Příloha ve Forbes věnovaná českým firmám a osobnostem, které formují byznys i společnost. Příběhy úspěchu, inovací a odvahy.",
+   "pages": []
+  },
+  {
+   "slug": "k26",
+   "name": "Kariéra 2026",
+   "date": "",
+   "desc": "Prémiová příloha ve Forbes zaměřená na kariéru a trh práce – kde se firmy potkávají s budoucími kolegy.",
+   "pages": []
+  }
+ ]
 }

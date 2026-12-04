@@ -20,15 +20,17 @@
 </section>
 
 {% if w.slug == 'forbes' %}
+{% set SS = t.supplements[:4] %}
 <section class="wrap" aria-label="{{ ui.open_mag }}">
-  <div class="cover-stage">{{ m.covers(reader=True, sizes='(min-width: 900px) 20vw, 44vw', mags=w.mags or ()) }}</div>
+  <div class="cover-stage">{{ m.covers(SS, reader=True, sizes='(min-width: 900px) 20vw, 44vw') }}</div>
   <ul class="mags" role="list">
-    {% for k, name, d in w.mags %}
-    <li><button type="button" class="mag" data-mag="{{ k }}" data-title="{{ name }}">
-      <span class="mag-name">{{ name }}</span><span class="mag-d">{{ d }}</span><span class="mag-open">{{ ui.open_mag }} {{ m.arrow() }}</span>
+    {% for s in SS %}
+    <li><button type="button" class="mag" data-pages='{{ s.urls | tojson }}' data-title="{{ s.name }}">
+      <span class="mag-name">{{ s.name }}</span><span class="mag-d">{{ s.desc }}</span><span class="mag-open">{{ ui.open_mag }} {{ m.arrow() }}</span>
     </button></li>
     {% endfor %}
   </ul>
+  {% if t.supplements | length > 4 %}<p class="center mags-all"><a class="tlink" href="{{ m.href('prilohy/') }}"><span>{{ t.supplements_page.all_link }}</span>{{ m.arrow() }}</a></p>{% endif %}
 </section>
 {% elif w.slug == 'aero' %}
 <section class="wrap">
@@ -73,8 +75,8 @@
 </div></section>
 {% elif w.slug == 'socialni-site' %}
 <section class="sec sec-tight"><div class="wrap sets">
-  {% for k, name in w.sets %}
-  <div class="set"><p class="set-name">{{ name }}</p><div class="set-row">{% for n in (1, 2, 3) %}{% if ('car-' ~ k ~ '-' ~ n) in IMG %}<figure>{{ m.pic('car-' ~ k ~ '-' ~ n, name ~ ' – ' ~ n, '(min-width: 900px) 22vw, 70vw') }}</figure>{% endif %}{% endfor %}</div></div>
+  {% for s in w.sets %}
+  <div class="set"><p class="set-name">{{ s.name }}</p><div class="set-row">{% for k in s.imgs %}{% if k in IMG %}<figure>{{ m.pic(k, s.name ~ ' – ' ~ loop.index, '(min-width: 900px) 22vw, 70vw') }}</figure>{% endif %}{% endfor %}</div></div>
   {% endfor %}
 </div></section>
 {% elif w.slug == 'asd-fest' %}

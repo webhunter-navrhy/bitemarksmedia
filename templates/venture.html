@@ -9,7 +9,8 @@
     <p class="lbl phero-k">{{ v.cat }}</p>
     <h1 class="vlogo-big vl-{{ v.logo }}"><span class="sr">{{ v.name }}</span>{{ VLOGO[v.logo] | safe }}</h1>
     <div class="phero-grid">
-      <div><p class="vhero-lead">{{ v.lead }}</p></div>
+      {% set ls = v.lead | lead_split %}
+      <div><p class="vhero-lead">{{ ls[0] }}</p>{% if ls[1] %}<p class="vhero-more">{{ ls[1] }}</p>{% endif %}</div>
       <div class="vhero-side">
         {{ m.meta_list(v.facts) }}
         {% if v.url %}<a class="btn btn-cream" href="{{ v.url }}" target="_blank" rel="noopener"><span>{{ ui.visit }}</span>{{ m.ext() }}</a>{% endif %}

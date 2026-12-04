@@ -16,6 +16,10 @@
     "Work"
    ],
    [
+    "prilohy",
+    "Supplements"
+   ],
+   [
     "built-by",
     "Built by"
    ],
@@ -548,26 +552,46 @@
     ]
    ],
    "sets": [
-    [
-     "skoda",
-     "Škoda Group"
-    ],
-    [
-     "gls",
-     "GLS"
-    ],
-    [
-     "raynet",
-     "Raynet"
-    ],
-    [
-     "arf",
-     "ARF"
-    ],
-    [
-     "brunch",
-     "Sales Brunch"
-    ]
+    {
+     "name": "Škoda Group",
+     "imgs": [
+      "car-skoda-1",
+      "car-skoda-2",
+      "car-skoda-3"
+     ]
+    },
+    {
+     "name": "GLS",
+     "imgs": [
+      "car-gls-1",
+      "car-gls-2",
+      "car-gls-3"
+     ]
+    },
+    {
+     "name": "Raynet",
+     "imgs": [
+      "car-raynet-1",
+      "car-raynet-2",
+      "car-raynet-3"
+     ]
+    },
+    {
+     "name": "ARF",
+     "imgs": [
+      "car-arf-1",
+      "car-arf-2",
+      "car-arf-3"
+     ]
+    },
+    {
+     "name": "Sales Brunch",
+     "imgs": [
+      "car-brunch-1",
+      "car-brunch-2",
+      "car-brunch-3"
+     ]
+    }
    ]
   },
   {
@@ -701,26 +725,30 @@
    "url": "https://asdfest.cz/",
    "img": "v-asd",
    "card": "asd-web",
-   "when": "27 Oct 2026",
-   "where": "Brno Exhibition Centre, Pavilion G1",
+   "when": "1st edition 27 Oct 2026 Brno, 2nd edition 3–5 Nov 2027 Prague",
+   "where": "1st edition Brno Exhibition Centre, 2nd edition PVA EXPO Prague",
    "short": "The first aerospace & defence career festival in Czechia.",
    "lead": "Aerospace & Defence Career Fest is the first event of its kind in the Czech Republic. It brings together the public and private sectors from the military, aviation, science and technology worlds, and inspires a young generation to build a career in the field.",
    "facts": [
     [
-     "When",
-     "27 Oct 2026"
+     "2nd edition",
+     "3–5 Nov 2027"
     ],
     [
      "Where",
-     "Brno Exhibition Centre, Pavilion G1"
+     "PVA EXPO Prague"
     ],
     [
      "Admission",
      "Free"
     ],
     [
-     "General partner",
+     "General partner (1st edition)",
      "OMNIPOL GROUP"
+    ],
+    [
+     "Main partner (1st edition)",
+     "PBS"
     ]
    ],
    "blocks": [
@@ -1152,5 +1180,47 @@
   "f_subject": "Website enquiry",
   "direct": "Direct contact",
   "where": "Where to find us"
- }
+ },
+ "supplements_page": {
+  "title": "Supplements — Bite Marks Media",
+  "description": "Premium supplements Bite Marks Media creates for Forbes: Generace Z, Kariéra v technologiích, Strategické HR, Česko inspiruje and Kariéra 2026. Leaf through them online.",
+  "kicker": "Supplements in Forbes",
+  "h1": "Leaf through our supplements.",
+  "lead": "Premium content we created for our clients in partnership with Forbes – and that genuinely works. Leaf through the supplements and see for yourself.",
+  "new_label": "Latest supplement",
+  "more_title": "More supplements",
+  "all_link": "All supplements"
+ },
+ "supplements": [
+  {
+   "slug": "genz",
+   "name": "Generace Z",
+   "date": "",
+   "desc": "Gen Z now holds management positions, makes decisions and helps shape the vision of well-known Czech companies. Get inspired by their stories."
+  },
+  {
+   "slug": "kvt",
+   "name": "Kariéra v technologiích",
+   "date": "",
+   "desc": "Where it’s worth being and where the future is made. Meet the leading technology employers."
+  },
+  {
+   "slug": "shr",
+   "name": "Strategické HR",
+   "date": "",
+   "desc": "A specialised supplement on the world of HR: optimisation, digitalisation, employee care, benefits and much more."
+  },
+  {
+   "slug": "ci",
+   "name": "Česko inspiruje",
+   "date": "",
+   "desc": "A Forbes supplement on Czech companies and personalities shaping business and society. Stories of success, innovation and courage."
+  },
+  {
+   "slug": "k26",
+   "name": "Kariéra 2026",
+   "date": "",
+   "desc": "A premium Forbes supplement on careers and the job market – where companies meet their future colleagues."
+  }
+ ]
 }
