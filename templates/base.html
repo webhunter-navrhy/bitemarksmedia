@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% endblock %}">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#BFD8E8">
+{% if navrh or path.startswith('uvod-') %}<meta name="robots" content="noindex, nofollow">
+{% else %}<link rel="canonical" href="{{ site_url }}{{ pre }}{{ path ~ '/' if path }}">
+{% endif %}<meta name="theme-color" content="#BFD8E8">
 {% if has_en %}<link rel="alternate" hreflang="{{ 'en' if t.lang == 'cs' else 'cs' }}" href="{{ alt_url }}">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ self.title() }}">

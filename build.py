@@ -389,6 +389,8 @@ def main():
     c = COMMON
     langs = [(CZ, "")] + ([(EN, "en/")] if EN else [])
     count = 0
+    NAVRH = SITE.get("navrh", True)
+    sitemap = []
     for t, pre in langs:
         def page(tpl, path, **kw):
             nonlocal count
@@ -398,12 +400,14 @@ def main():
             ctx = dict(t=t, ui=t["ui"], c=c, base=BASE, pre=pre, path=path, site_url=SITE_URL, IMG=IMG, VIDEO=VIDEO,
                        LOGOS=LOGOS, LOGO=LOGO, VLOGO=VLOGO, V=files, pages_v=pages_v, has_en=bool(EN),
                        alt_url=f"{BASE}{alt_pre}{path + '/' if path else ''}", SERVICE_MEDIA=SERVICE_MEDIA, SERVICE_COLLAGE=SERVICE_COLLAGE, SERVICE_IMG=SERVICE_IMG, PARTNERS=PARTNERS,
-                       NAV=dict(t["ui"]["nav"]), svc_img=lambda s: s.get("img") if s.get("img") in IMG else SERVICE_IMG[s["slug"]])
+                       navrh=NAVRH, NAV=dict(t["ui"]["nav"]), svc_img=lambda s: s.get("img") if s.get("img") in IMG else SERVICE_IMG[s["slug"]])
             ctx.update(kw)
             html = env.get_template(tpl).render(**ctx)
             if t["lang"] == "cs":
                 html = nbsp(html)
             out.write_text(html); count += 1
+            if not path.startswith("uvod-"):
+                sitemap.append(f"{SITE_URL}{pre}{path + '/' if path else ''}")
         page("home.html", "")
         if pre == "":
             # alternativní úvody „leave a mark“ k výběru (jen CZ, přepínač dole na stránce)
@@ -443,7 +447,12 @@ def main():
     if up.exists():
         shutil.copytree(up, DIST / "img" / "uploads")
     (DIST / "version.json").write_text(json.dumps({"sha": os.environ.get("GITHUB_SHA", "local")}))
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    if NAVRH:
+        (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    else:
+        (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITE_URL}sitemap.xml\n")
+        (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
     (DIST / ".nojekyll").write_text("")
     (DIST / "404.html").write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={BASE}"><title>Bite Marks Media</title>')
     size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
