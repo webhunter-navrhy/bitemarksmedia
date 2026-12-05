@@ -58,7 +58,7 @@
   "next_service": "Next discipline",
   "next_case": "Next project",
   "cta_title": "Ready to leave a mark?",
-  "cta_text": "Tell us a few lines about your brand. We’ll get back to you with a suggested way forward.",
+  "cta_text": "Curious how we see your brand or project? Thinking about your next step? Get in touch.",
   "cta_button": "Let’s work together",
   "cta_or": "or call",
   "footer_tag": "Leave a mark.",
@@ -71,7 +71,8 @@
   "hours": "Mon–Fri 9:00–17:00",
   "legal_ico": "Company ID",
   "legal_dic": "VAT ID",
-  "note": "New website concept · preview"
+  "note": "New website concept · preview",
+  "play_video": "Play video"
  },
  "v4": {
   "hero_script": "Leave a mark.",
@@ -138,7 +139,7 @@
   "areas": [
    [
     "HR and employer branding",
-    "Talent campaigns, career supplements, job fairs and student events."
+    "For companies just starting out as well as large corporations. We’ll design a communication strategy and a media plan, and recommend where to be seen, which projects to join and which media, schools and institutions to partner with."
    ],
    [
     "Business and technology",
@@ -146,23 +147,23 @@
    ],
    [
     "Experiences and events",
-    "Our own festivals and races, corporate and partner events, conferences and experiential team building."
+    "We run our own events and also bring our partners’ projects to life — from sports activities and expert conferences to team building."
    ],
    [
     "Merchandise",
-    "With our partner Ellipse, we create clothing and objects people wear for years — not ones that end up in a drawer."
+    "A brand’s values show in every detail: in the print quality of company T-shirts, in the quality and originality of gifts and welcome packs for new hires, and in how you present yourself at trade fairs."
    ],
    [
     "Brand identity",
-    "A brand’s identity, tone and visuals that hold together from the website and business card to the invoice and the event."
+    "A brand’s identity, tone and visuals that hold together across every communication channel. A brand has to be complete and coherent, and its values must come through in everything it puts out."
    ],
    [
     "Video & creative content",
-    "Employer branding videos, carousels, visuals and content for social media."
+    "We create videos, social media content, radio campaigns and podcasts. The topic is yours; the idea and the concept are ours. Together we’ll make something you’ll be proud of — something that leaves a mark."
    ],
    [
     "Strategy and consulting",
-    "Regular marketing consultations, a media plan and a roadmap you can start working with right away."
+    "We offer one-off and regular marketing, employer branding and business development consultations. Drawing on our experience in both sales and communication, we’ll help you find new angles and ways to stand out through your values and your brand’s personality."
    ]
   ]
  },
@@ -241,12 +242,12 @@
      "Long-term communication makes a great deal of sense — all the more when it’s done strategically and systematically."
     ],
     [
-     "Marketing subscription",
+     "Social media management",
      "A fresh batch of creative and finished assets for social and web every month. No more weekly “what do we post?”."
     ],
     [
-     "Company culture",
-     "We work with Institut firemní kultury, seasoned experts in workplace relationships and healthy working environments."
+     "Identity in every detail",
+     "It’s just a presentation, just an invoice, just an email. Yes — and no. How a company comes across, outside and inside, makes the difference."
     ],
     [
      "Identity in every detail",
@@ -323,29 +324,29 @@
   {
    "slug": "experiences",
    "name": "Experiences",
-   "h1": "Experiences and things people take home.",
-   "short": "One of our projects focuses on experiential team building for companies; the other brings education in social and individual preparedness and resilience.",
-   "lead": "Merch that doesn’t end up in a drawer, sampling where customers really get their hands on the product, and experiences that stay with people.",
+   "h1": "Every brand also speaks through how it shows up in the real world.",
+   "short": "We’ll help you create an experience — for your employees, your business partners or your future hires. We have experience organising trade fairs, expert conferences and experiential team building.",
+   "lead": "Whether you’re opening a new branch, welcoming new hires or planning a big or small event, we’re here for you. We handle the full coordination and delivery — programme, venue, catering and decor, all the way to media promotion and merchandise.",
    "items": [
     [
      "Premium merchandise",
-     "With our partner Ellipse, we create things people wear for years, and not just at work. They don’t end up in the bin — they leave a mark."
+     "We create things people wear for years, and not just at work. They don’t end up in the bin — they leave a mark. We also think deeply about every client: we look for products that resonate with the brand and with the people who love it, and design them so that advertising becomes a style statement."
     ],
     [
-     "Sampling",
-     "We design the distribution strategy and choose the places where sampling makes sense. A good first experience with the product."
+     "Conferences",
+     "We prepare events of any size from A to Z, tailored to you — for business partners, current and future employees, or the public. Thanks to a wide network of contacts, we know exactly who to call and who to work with to make the event perfect."
     ],
     [
-     "WOW effect",
-     "Want to make marketing history? Want the moon on a stick? Then you’ve come to the right place."
+     "Stands",
+     "Heading to a trade fair or another event where your company or brand needs to be presented with originality, dignity and a good idea? We’ll prepare a complete stand for you — from design to construction, interactive elements, graphic wraps, neon logos, LED walls, carpets and more."
     ],
     [
-     "Video and sound",
-     "Heard of an employer branding song that spreads by itself? We’ll find your company’s voice and style."
+     "Brochures and print",
+     "Original, premium brochures, business cards, flyers, posters and other materials designed to stand out in the field."
     ],
     [
      "Experiential team building",
-     "With Gryfix Experience: cooperation in demanding situations, performing under pressure and team development."
+     "Under our Gryfix Experience brand, we run experiential cooperative team building for companies. You’ll learn to handle crisis situations together, communicate under pressure, come up with creative solutions, and master the principles of situational awareness, safety and de-escalation. All led by professionals, who finish with an evaluation and the points you can work on together as a team."
     ]
    ],
    "work": [
@@ -364,14 +365,19 @@
   "more_title": "Our clients’ stories",
   "more": [
    [
-    "Dr. Theiss",
-    "A year-long partnership across product lines — from toothpaste to prescription supplements. Communication for OTC and RX brands.",
-    "Healthcare"
+    "AK Císek",
+    "Social media management, a communication plan and finding opportunities for visibility. Invitations to business events and appearances as a speaker on expert panels.",
+    "Social media"
    ],
    [
-    "Smurfit Kappa",
-    "Quarterly B2B communication for a sustainability leader: articles, videos, print and connections with key experts and organisations.",
-    "B2B · ESG"
+    "AERO Vodochody",
+    "A strategic employer branding partnership: support with career fair preparation, participation in ASD Fest, actively seeking the right communication channels and events, merchandise and long-term collaboration.",
+    "Employer branding"
+   ],
+   [
+    "Vrána Response",
+    "Brand identity, website and brochures, strategic sales & marketing consulting, actively seeking business opportunities, involvement in the ASD Fest programme and other BMM activities, such as Gryfix Experience team building.",
+    "Business development"
    ],
    [
     "Eli Beamlights",
@@ -384,33 +390,8 @@
     "Web"
    ],
    [
-    "Škoda Group",
-    "Carousels for online articles about technologies that are changing transport. The core idea of the partnership in a few LinkedIn slides.",
-    "Media"
-   ],
-   [
-    "Raynet",
-    "An interview on how Raynet builds its international expansion on culture and relationships, followed by the carousel “Across borders with CRM”.",
-    "Media"
-   ],
-   [
-    "GLS",
-    "Content and carousels for an article on the ambition to become the Czech number one in delivery.",
-    "Media"
-   ],
-   [
     "TOS Varnsdorf",
-    "Three career paths, from a scholarship to leading development. Stories of people that show how you can grow within the company.",
-    "Editorials"
-   ],
-   [
-    "Doosan Škoda Power",
-    "From a trainee programme to turbine research: how to start a career while still at university. An article for the Careers in Technology series.",
-    "Editorials"
-   ],
-   [
-    "Rohde & Schwarz",
-    "A story about investing in growth, with people in the leading role. Part of the Czechia Inspires series.",
+    "A year-long partnership covering print and digital output (online articles and social media content).",
     "Editorials"
    ]
   ]
@@ -419,7 +400,7 @@
   {
    "slug": "forbes",
    "client": "Editorials",
-   "year": "2025–2026",
+   "year": "2025–2027",
    "disc": "Premium Magazines",
    "cat": "Editorials",
    "hide_client": true,
@@ -495,11 +476,11 @@
     ],
     [
      "Approach",
-     "We built the communication on a simple idea: “To dá rozum” — it stands to reason. Visuals, print and stand design for career fairs show why building aircraft makes sense."
+     "We designed a communication plan and brought the brand manual and the campaign’s key ideas to life through brochures, merchandise, video, audio spots and stands at career fairs."
     ],
     [
      "Deliverables",
-     "A career fair stand, print materials, Aero-branded drinks, social media and a video that captures the atmosphere."
+     "A career fair stand, print materials, original merchandise, an employer branding video for VR headsets, videos and photos from events, and Aero Vodochody’s participation in ASD FEST (Aerospace & Defence Festival), the career fair we organise."
     ]
    ],
    "quote": [
@@ -516,39 +497,39 @@
     "aero-7"
    ],
    "alts": [
-    "",
+    "ASD FEST radio interview",
     "Aero-branded drinks at the stand",
     "Aero stand with the slogan “To dá rozum”",
     "Aero print materials and merch",
     "Aero stand at a career fair",
     "Aero stand detail",
     "Aero exhibition space",
-    ""
+    "ASD FEST"
    ]
   },
   {
    "slug": "socialni-site",
-   "client": "Škoda Group · GLS · Raynet · ARF · Sales Brunch",
-   "year": "2025–2026",
+   "client": "SOCIAL MEDIA MANAGEMENT & CONTENT CREATION",
+   "year": "2025–2027",
    "disc": "Media",
-   "title": "Content that makes people *stop scrolling.*",
+   "title": "Content that makes you *stop scrolling.*",
    "short": "Carousels and social content: the core idea of an article or event in a few slides.",
    "img": "car-skoda-1",
    "card": "w-social",
    "role": [
     "Copywriting",
     "Design",
-    "Distribution"
+    "Strategy"
    ],
-   "lead": "For our partners’ online articles, we create carousels and other social assets so the core idea of the partnership comes across quickly and simply. For events, we make sure people hear about them before, during and after.",
+   "lead": "We manage social media (LinkedIn, Meta, YouTube), build communication plans and strategy, and create tailor-made content.",
    "blocks": [
     [
      "Approach",
-     "Every carousel has one idea, a strong first slide and visuals in the client’s style. We trim the copy so it holds up even at scrolling speed."
+     "We create in line with your brand identity, in a way that feels fresh. We follow trends, current topics and what your competitors are saying. That lets us design a communication and media plan in which your brand stands out."
     ],
     [
-     "Distribution",
-     "We distribute the content on LinkedIn and Meta, with targeting and reporting. It builds on articles published on bitemarks.cz."
+     "Collaboration",
+     "We can work together on a one-off basis (promoting an event or a recruitment drive) or long-term. The advantage of a long-term partnership is that we look at the whole picture: we suggest extra visibility in print, on radio and at events, and let you know about relevant opportunities."
     ]
    ],
    "sets": [
@@ -610,7 +591,7 @@
     "Programme",
     "Communication"
    ],
-   "lead": "We came up with Aerospace & Defence Career Fest, built it and produced it ourselves. In one place it brought together the public and private sectors from the military, aviation, science and technology worlds with a young generation only just starting to think about a career in the field.",
+   "lead": "We came up with the Aerospace & Defence Festival (ASD FEST), built it and delivered it on our own initiative, as the agency’s own project. The fair introduced students and the general public to career opportunities in the state security forces and in the private sector. Throughout the day, panel discussions ran on two stages, covering the security situation, new technologies and innovation, as well as the speakers’ personal career paths. There was also an exhibition of equipment and gear, live demonstrations and the “Crisis Rehearsal” experience zone, where visitors could try first aid, pack an emergency go-bag and much more.",
    "blocks": [
     [
      "Challenge",
@@ -618,11 +599,11 @@
     ],
     [
      "Approach",
-     "One day, one hall and four zones: a Main stage with panels, a Second stage with practitioners, a Business lounge and a Crisis rehearsal zone. A Secret mission game led visitors to every stand."
+     "One day, one hall and four zones: a Main stage with expert panels, a Second stage with practitioners, a Business lounge and a Crisis rehearsal zone. A Secret mission game led visitors to every stand."
     ],
     [
      "Result",
-     "Pavilion G1 at the Brno Exhibition Centre full of students, aircraft and rescue demonstrations, dozens of exhibitors and partners. The general partner was OMNIPOL GROUP."
+     "80+ partners, 45+ exhibitors, 3 patronages including the Ministry of Defence, over 5,500 m² of exhibition space, 24 panel discussions and talks, 66 speakers — and Hall G1 at the Brno Exhibition Centre full of people and experiences."
     ]
    ],
    "gallery": [
@@ -660,8 +641,8 @@
   },
   {
    "slug": "merchandise",
-   "client": "With our partner Ellipse",
-   "year": "2025–2026",
+   "client": "from clothing and print to gifts",
+   "year": "2025–2027",
    "disc": "Experiences",
    "title": "Merch people wear for years",
    "short": "Premium corporate items that don’t end up in the bin.",
@@ -672,11 +653,11 @@
     "Design",
     "Production"
    ],
-   "lead": "Nothing is worse than dull merch and awkward corporate gifts. Together with our partner Ellipse, we create clothing and objects that aren’t just advertising — they have real flair.",
+   "lead": "Nothing is worse than dull merch and awkward corporate gifts. We create clothing, print and objects that aren’t just advertising — they have real flair.",
    "blocks": [
     [
      "Approach",
-     "We design merch as part of the identity, not as a logo carrier. Material, cut and technique (embroidery, embossing, print) have to suit the brand."
+     "We design merch as part of the identity, not as a logo carrier. Material, cut and technique (embroidery, embossing, print) have to suit the brand. We also suggest products that fit your brand and won’t end up in a drawer."
     ],
     [
      "Result",
@@ -727,8 +708,8 @@
    "card": "asd-web",
    "when": "1st edition 27 Oct 2026 Brno, 2nd edition 3–5 Nov 2027 Prague",
    "where": "1st edition Brno Exhibition Centre, 2nd edition PVA EXPO Prague",
-   "short": "The first aerospace & defence career festival in Czechia.",
-   "lead": "Aerospace & Defence Career Fest is the first event of its kind in the Czech Republic. It brings together the public and private sectors from the military, aviation, science and technology worlds, and inspires a young generation to build a career in the field.",
+   "short": "The first-ever career fair focused on the aerospace & defence sector.",
+   "lead": "ASD FEST is the first fair of its kind in the Czech Republic. It brings together the public and private sectors of the aerospace & defence industry and lets students and the general public discover how many opportunities the sector offers, talk to company and security-force representatives in person, and see their technology, gear and equipment up close. The fair also features the “Crisis Rehearsal” experience zone and a programme of panel discussions with top experts in security, preparedness and education.",
    "facts": [
     [
      "2nd edition",
@@ -754,24 +735,26 @@
    "blocks": [
     [
      "Careers, business, education, experiences",
-     "Meet companies looking for talent, hear stories from people in the field, try VR and simulators, join panel discussions and network with students, professionals, universities and companies — all in one place."
+     "Career talks and face-to-face meetings between professionals, students and the public, an expert programme, and the “Crisis Rehearsal” experience zone, which introduced visitors to first aid, responding to a blackout, preparing for the first 72 hours of a crisis and other areas of safety and preparedness. The fair was rounded off by live demonstrations from state services and an exhibition of equipment, gear and innovations."
     ],
     [
-     "Four zones",
-     "The Main stage with talks and panels, the Second stage with practitioners, the Business lounge for exhibitors and speakers, and Crisis Rehearsal: first aid, bushcraft, self-defence and crisis scenarios, live."
+     "Patronage and support",
+     "The first edition received patronage from the Ministry of Defence, the Governor of the South Moravian Region and the Mayor of Brno."
     ],
     [
      "Secret mission",
-     "Visitors complete tasks, collect stamps and unlock rewards. The game ties their meetings with companies into a single experience."
+     "Throughout the day, visitors completed tasks, visited stands and answered questions. At the end of the day, the winners were announced and received valuable prizes from our partners."
     ]
    ],
-   "partners_label": "Exhibitors and partners include",
-   "partners": "OMNIPOL Group, PBS, Police of the Czech Republic, Fire and Rescue Service of the Czech Republic, Česká zbrojovka, Aero Vodochody, Safran, Dassault Systèmes, ERA, MESIT, Aircraft Industries, University of Defence, Brno University of Technology, Czech Technical University in Prague, ESA Technology Broker, Forbes and more.",
+   "partners_label": "Exhibitors and partners",
+   "partners": "Czech Armed Forces, Police of the Czech Republic, Fire and Rescue Service of the Czech Republic, Military Police, Prison Service, Omnipol Group, PBS, Česká zbrojovka, Aero Vodochody, U&C UAS, Moravian Aerospace Cluster, University of Defence, Brno University of Technology, Daniel Arms and more",
    "alts": [
     "",
     "",
     ""
-   ]
+   ],
+   "video_label": "Video",
+   "video_title": "Recap of the very *first edition.*"
   },
   {
    "slug": "hasobeh",
@@ -838,12 +821,12 @@
    "img": "",
    "when": "",
    "where": "",
-   "short": "Ambassadors keep their fingers crossed for you. You help children.",
-   "lead": "A platform born out of personal experience. You choose an ambassador — an athlete or an artist — who keeps their fingers crossed for you, and together you help children with cancer and young wheelchair users.",
+   "short": "Supporting children and adults who ended up in a wheelchair after an accident or injury.",
+   "lead": "The platform was created with a clear goal: to keep our fingers crossed for those whose ordinary way of life was taken away by an accident, chance or bad luck. Together with ambassadors and donors from the general public, we aim to support people who have ended up in a wheelchair and whose whole life has changed.",
    "facts": [
     [
      "Contribution",
-     "From CZK 1,000 a month"
+     "From CZK 99 a month"
     ],
     [
      "Transparency",
@@ -851,17 +834,17 @@
     ],
     [
      "Ambassadors",
-     "Athletes and artists"
+     "Well-known figures from culture, sport and business"
     ]
    ],
    "blocks": [
     [
      "How it works",
-     "Three steps, no red tape: choose an ambassador, pick your contribution and follow the impact through a quarterly statement from a transparent account."
+     "Three steps, no red tape: choose an ambassador, pick your contribution, and know that your ambassador is keeping their fingers crossed for you — while together you keep your fingers crossed for people who truly need your support."
     ],
     [
      "Where the money goes",
-     "40% to children and teenagers with cancer or in wheelchairs, 30% to ambassadors, 30% to operations, awareness campaigns and charity events."
+     "40% goes directly to supporting children and adults in wheelchairs, 30% is the ambassadors’ fee, and 30% covers operations, awareness campaigns and charity events."
     ]
    ],
    "quote": [
@@ -879,8 +862,8 @@
    "img": "",
    "when": "",
    "where": "",
-   "short": "Experiential team building for companies.",
-   "lead": "Experiential team building focused on cooperation in demanding situations, performing under pressure, psychodiagnostics and the development of individuals and teams.",
+   "short": "Experiential team building that tests how a team performs under pressure.",
+   "lead": "Experiential team building focused on cooperation in demanding situations, performing under pressure, psychodiagnostics and the development of individuals and teams. The programme includes cooperative games, practical training in safety and crisis communication, and psychodiagnostics of the team and its individual members.",
    "facts": [
     [
      "Format",
@@ -892,7 +875,7 @@
     ],
     [
      "Outcome",
-     "Psychodiagnostics and team development"
+     "Better at handling crisis situations, working together and passing on information."
     ]
    ],
    "blocks": [
@@ -902,7 +885,7 @@
     ],
     [
      "Development, not just fun",
-     "It includes psychodiagnostics and feedback that the team and each individual can keep working with."
+     "It also includes practical training in safety, first aid, bushcraft and situational awareness."
     ]
    ]
   }
@@ -1007,7 +990,7 @@
     "role": "Founder & CEO",
     "line": "Strategy, partnerships, new ventures.",
     "off_title": "Pole dance, climbing, horses and detective novels.",
-    "off": "I do pole dance, climbing and horse riding. And when I’m not training or planning campaigns, you’ll find me with a detective novel in hand.",
+    "off": "I love demanding sports that are a challenge. I’m not afraid of adventure, and I enjoy making new connections — they often lead us to completely new opportunities. I make the most of synergies and believe that what we create leaves a good mark.",
     "phone": "+420 773 515 703",
     "email": "valerie.cizkova@bitemarks.cz"
    },
@@ -1016,9 +999,9 @@
     "name": "Maryna Rebar",
     "title": "Mgr.",
     "role": "Business Developer",
-    "line": "An eye for detail and a smooth run for every collaboration.",
+    "line": "I connect the right people with the right opportunities.",
     "off_title": "Mountains, yoga and guitar.",
-    "off": "I make sure our concepts keep up with the latest trends. Outside work, you’ll find me at Bikram yoga, playing beach volleyball or in the mountains. I also love playing the guitar.",
+    "off": "Bikram yoga, beach volleyball, mountains and guitar. I love challenges, new projects and collaborations with a wider impact. At work I look for new opportunities; outside it I climb peaks, fight for the ball on the sand and unwind with a guitar in hand.",
     "phone": "+420 778 066 333",
     "email": "maryna.rebar@bitemarks.cz"
    }
@@ -1102,7 +1085,7 @@
   "clients_kicker": "Trusted by",
   "office_kicker": "Where to find us",
   "office_title": "Náměstí Republiky 7, *in the heart of Prague.*",
-  "office_lead": "We work from a historic building on Náměstí Republiky, a few steps from the Municipal House. Book a meeting and drop by for a coffee.",
+  "office_lead": "We work from a historic building on Náměstí Republiky, a few steps from the Municipal House and opposite Palladium shopping centre. Book a meeting and drop by for a coffee.",
   "office_imgs": [
    "of-atrium",
    "of-hall",

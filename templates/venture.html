@@ -32,7 +32,16 @@
   </div>
 </section>
 
-{% if v.slug == 'asd-fest' %}
+{% set yt = v.video | ytid %}
+{% if yt %}
+<section class="sec sec-tight sec-cream" aria-label="{{ v.video_title or v.name }}"><div class="wrap split">
+  <div class="split-head"><p class="lbl">{{ v.video_label or 'Video' }}</p>{% if v.video_title %}<p class="h3">{{ v.video_title | acc }}</p>{% endif %}</div>
+  <figure class="vfac"><button type="button" class="vfac-btn" data-yt="{{ yt }}" aria-label="{{ ui.play_video or 'Play video' }}: {{ v.video_title or v.name }}">
+    {%- if v.slug == 'asd-fest' and 'asd-video' in IMG %}{{ m.pic('asd-video', '', '(min-width: 900px) 60vw, 94vw') }}{% else %}<img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">{% endif -%}
+    <span class="vfac-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+  </button></figure>
+</div></section>
+{% elif v.slug == 'asd-fest' %}
 <section class="sec sec-tight sec-cream"><div class="wrap split"><div class="split-head"><p class="lbl">asdfest.cz</p></div><figure class="media media-shot">{{ m.pic('asd-web', 'asdfest.cz', '(min-width: 900px) 60vw, 94vw') }}</figure></div></section>
 {% endif %}
 {% set gx = (v.gallery or []) | reject('equalto', v.img) | list %}

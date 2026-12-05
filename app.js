@@ -187,4 +187,13 @@
       } finally { btn.disabled = false; }
     });
   }
+  document.querySelectorAll(".vfac-btn").forEach((b) => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.title = b.getAttribute("aria-label") || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+    f.focus();
+  }));
 })();

@@ -49,6 +49,7 @@ IMAGES = {
     "haso-medal": ("v/haso-6.jpg", [600, 997], None),
     "v-asd": ("ASD_Fest_vizual_sirka.webp", [800, 1400, 1915], None),
     "asd-web": ("rerospace-defence.webp", [600, 1100], None),
+    "asd-video": ("v/asd-video.jpg", [800, 1280], None),
     "valerie-brand": ("v/valerie-brand.jpg", [480, 667], None),
     "p-valerie": ("valerie.png", [500], None),
     "p-maryna": ("maryna.png", [500], None),
@@ -115,7 +116,7 @@ SERVICE_COLLAGE = {
 
 
 UPLOAD = re.compile(r"^img/uploads/[\w./-]+\.(webp|jpe?g|png)$")
-SHARED = {"supplements": ("pages",), "work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "logo_img", "tile", "url"),
+SHARED = {"supplements": ("pages",), "work": ("img", "gallery", "card", "sets"), "ventures": ("img", "card", "peek", "gallery", "logo", "logo_img", "tile", "url", "video"),
           "services": ("img", "work")}
 
 
@@ -384,6 +385,7 @@ def main():
     env = Environment(loader=FileSystemLoader(str(ROOT / "templates")), autoescape=True, trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.do"])
     env.filters["acc"] = acc
     env.filters["lead_split"] = lead_split
+    env.filters["ytid"] = lambda u: (re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([\w-]{11})", u or "") or re.match(r"^([\w-]{11})$", (u or "").strip()) or [None, ""])[1]
     c = COMMON
     langs = [(CZ, "")] + ([(EN, "en/")] if EN else [])
     count = 0

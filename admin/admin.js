@@ -748,6 +748,7 @@ function ventureTexts(v, r) {
     fPairs(v.facts = v.facts || [], 'Fakta (tabulka nahoře)', [['Popisek', false, 'Kdy'], ['Hodnota', false]], { add: 'Přidat údaj' }),
     fPairs(v.blocks = v.blocks || [], 'Bloky textu', [['Nadpis', false], ['Text', true]], { add: 'Přidat blok' }),
     row2(fText(v, 'partners_label', 'Nadpis partnerů (nepovinné)'), fText(v, 'partners', 'Partneři (výčet)', { multi: true, rows: 2 })),
+    row2(fText(v, 'video_label', 'Štítek u videa (nepovinné)', { ph: 'Video' }), fText(v, 'video_title', 'Nadpis u videa (nepovinné)', { hint: 'Slovo mezi *hvězdičkami* bude zvýrazněné.' })),
     fQuote(v),
   ];
 }
@@ -764,6 +765,7 @@ function vBuilt() {
         if (en) { const e = enOf('ventures', v); if (!e) return el.append(enCreateBtn('ventures', v, () => route())); el.append(...ventureTexts(e, r)); if ((v.gallery || []).length) el.append(h('div.field', {}, h('span', {}, 'Popisky fotek (English)'), fAlts(v, e))); return; }
         el.append(fCheck(v, 'skryt', 'Skrýt na webu', r), ...ventureTexts(v, r), subH('Odkaz, logo a fotky'),
           fText(v, 'url', 'Web projektu', { type: 'url', ph: 'https://' }),
+          fText(v, 'video', 'Video z YouTube (odkaz)', { type: 'url', ph: 'https://youtu.be/…', hint: 'Přehrávač se ukáže pod textem projektu, v češtině i angličtině. Prázdné = bez videa.' }),
           ...(FIXED.includes(v.slug) ? [] : [fImg(v, 'logo_img', 'Logo projektu', { name: 'logo-' + (v.slug || 'projekt'), max: 900, hint: 'Web logo sám převede na jednobarevnou siluetu (krémovou na vínové). Ideálně PNG s průhledným nebo bílým pozadím. Bez loga se ukáže název písmem.' })]),
           fImg(v, 'tile', 'Fotka dlaždice (pod logem, s vínovým filtrem)', { name: v.slug || 'projekt', on: r, hint: 'Dlaždice na stránce Built by: fotka se sama ztlumí do vínové a logo se položí přes ni. Vyberte fotku bez loga a nápisů.' }),
           h('button.btn.btn-sm.btn-ghost', { type: 'button', onclick: () => { v.tile = ''; bump(); route(); } }, 'Odebrat fotku dlaždice'),

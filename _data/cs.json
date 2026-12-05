@@ -71,7 +71,8 @@
   "hours": "Po–Pá 9:00–17:00",
   "legal_ico": "IČO",
   "legal_dic": "DIČ",
-  "note": "Návrh nového webu · ukázka"
+  "note": "Návrh nového webu · ukázka",
+  "play_video": "Přehrát video"
  },
  "v4": {
   "hero_script": "Leave a mark.",
@@ -758,7 +759,10 @@
     "",
     ""
    ],
-   "tile": "asd-spark"
+   "tile": "asd-spark",
+   "video": "https://youtu.be/dl15uYlbO9Y",
+   "video_label": "Video",
+   "video_title": "Shrnutí historicky *prvního ročníku.*"
   },
   {
    "slug": "gryfix",
