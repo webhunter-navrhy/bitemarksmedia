@@ -5,18 +5,19 @@
   "cat": "Klienti"
  },
  {
-  "slug": "c-iveco",
-  "name": "Iveco Group",
-  "cat": "Klienti"
- },
- {
-  "slug": "c-pmi",
-  "name": "Philip Morris ČR",
+  "slug": "c-aero",
+  "name": "Aero Vodochody",
   "cat": "Klienti"
  },
  {
   "slug": "c-msd",
-  "name": "MSD",
+  "name": "Omnipol Group",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-omnipol-group-7f2h95.webp"
+ },
+ {
+  "slug": "c-iveco",
+  "name": "Iveco Group",
   "cat": "Klienti"
  },
  {
@@ -25,9 +26,10 @@
   "cat": "Klienti"
  },
  {
-  "slug": "c-aero",
-  "name": "Aero Vodochody",
-  "cat": "Klienti"
+  "slug": "c-pmi",
+  "name": "Česká zbrojovka",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-aero-vodochody-7161jc.webp"
  },
  {
   "slug": "c-raynet",
