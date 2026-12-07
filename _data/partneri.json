@@ -385,7 +385,7 @@
  },
  {
   "slug": "vezenska-sluzba-cr",
-  "name": "Vězeňská služba ČR",
+  "name": "Vězeňská služba",
   "cat": "Státní sektor"
  },
  {
@@ -456,5 +456,11 @@
   "name": "Česká manažerská asociace",
   "cat": "Platformy a instituce",
   "logo": "img/uploads/2026-12/logo-kbn9qr.webp"
+ },
+ {
+  "slug": "n-hasicsky-zachranny-sbor-or7c7z",
+  "name": "Hasičský záchranný sbor",
+  "cat": "Státní sektor",
+  "logo": "img/uploads/2026-12/logo-agpydf.webp"
  }
 ]
