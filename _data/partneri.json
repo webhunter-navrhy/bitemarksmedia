@@ -325,7 +325,8 @@
  {
   "slug": "slezska-univerzita",
   "name": "Slezská univerzita",
-  "cat": "Univerzity"
+  "cat": "Univerzity",
+  "logo": "img/uploads/2026-12/logo-slezska-univerzita-5khv3n.webp"
  },
  {
   "slug": "strojirenstvi-cz",
@@ -355,7 +356,8 @@
  {
   "slug": "univerzita-obrany",
   "name": "Univerzita Obrany",
-  "cat": "Univerzity"
+  "cat": "Univerzity",
+  "logo": "img/uploads/2026-12/logo-univerzita-obrany-pzf48a.webp"
  },
  {
   "slug": "univerzita-palackeho",
@@ -365,7 +367,8 @@
  {
   "slug": "univerzita-pardubice",
   "name": "Univerzita Pardubice",
-  "cat": "Univerzity"
+  "cat": "Univerzity",
+  "logo": "img/uploads/2026-12/logo-univerzita-pardubice-h55p7s.webp"
  },
  {
   "slug": "vojenska-nemocnice-brno",
