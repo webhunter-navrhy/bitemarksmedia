@@ -45,13 +45,15 @@
  },
  {
   "slug": "c-tece",
-  "name": "TECE",
-  "cat": "Klienti"
+  "name": "Nestlé",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-tece-8z4gks.webp"
  },
  {
   "slug": "c-ujv",
-  "name": "Skupina ÚJV",
-  "cat": "Klienti"
+  "name": "ČEZ",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-skupina-ujv-bjj2ip.webp"
  },
  {
   "slug": "c-czechtourism",
