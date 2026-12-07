@@ -44,17 +44,49 @@ def mask_of(im: Image.Image) -> np.ndarray:
     return np.clip((dist - .08) / .25, 0, 1)
 
 
+def tonal(im: Image.Image, box, m: np.ndarray) -> bool:
+    """hustý odznak s výraznou světlejší kresbou uvnitř -> tónový převod místo plné siluety"""
+    if m.mean() < .36:
+        return False
+    a = np.asarray(im.crop(box)).astype(np.float32) / 255
+    lum = a[..., :3] @ np.array([.2126, .7152, .0722], dtype=np.float32)
+    op = a[..., 3] > .5
+    if (~op).mean() > .05 and lum[op].mean() > .8:   # bílé logo pro tmavé pozadí -> silueta
+        return False
+    solid = m > .5
+    if not solid.any():
+        return False
+    mid = ((lum > .38) & (lum < .97))[solid].mean()
+    return bool(mid > .12)
+
+
 def process(src: Path, slug: str) -> dict:
-    m = mask_of(load(src))
+    im = load(src)
+    m = mask_of(im)
     ys, xs = np.where(m > .08)
     if not len(xs):
         raise ValueError("prázdné logo")
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
     m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    ton = tonal(im, box, m)
+    if ton:
+        al = np.asarray(im).astype(np.float32)[..., 3] / 255
+        if (al < .5).mean() > .02:   # průhledné PNG: celý odznak včetně bílých míst (bílý text by jinak zmizel)
+            ys, xs = np.where(al > .08)
+            box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+            m = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     alpha = Image.fromarray((m * 255).astype(np.uint8), "L")
     alpha.thumbnail((640, 220), Image.LANCZOS)
-    out = Image.new("RGBA", alpha.size, (0, 0, 0, 0))
-    out.putalpha(alpha)
-    blk = Image.new("RGBA", alpha.size, (17, 17, 17, 255)); blk.putalpha(alpha)
+    if ton:
+        # husté vícebarevné odznaky (znaky armády, HZS…): plná silueta by byla černá skvrna,
+        # proto vnitřní kresba zůstane ve stupních šedi podle jasu
+        a = np.asarray(im.crop(box)).astype(np.float32) / 255
+        lum = a[..., :3] @ np.array([.2126, .7152, .0722], dtype=np.float32)
+        g = 17 + 158 * np.clip((lum - .1) / .85, 0, 1) ** 1.1   # bílá -> šedá, aby byla vidět na světlém pozadí
+        gray = Image.fromarray(g.astype(np.uint8), "L").resize(alpha.size, Image.LANCZOS)
+        blk = Image.merge("RGBA", (gray, gray, gray, alpha))
+    else:
+        blk = Image.new("RGBA", alpha.size, (17, 17, 17, 255)); blk.putalpha(alpha)
     blk.save(OUT / f"{slug}.png", optimize=True)
     # "ink" = podíl pokrytí, pro optické vyrovnání velikosti
     return {"w": alpha.width, "h": alpha.height, "ink": float(m.mean())}

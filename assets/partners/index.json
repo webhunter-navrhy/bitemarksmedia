@@ -18,14 +18,14 @@
   "cat": "Soukromý sektor",
   "w": 153,
   "h": 220,
-  "ink": 0.7148593068122864
+  "ink": 0.7148590683937073
  },
  "aerorozvedka": {
   "name": "AEROROZVĚDKA",
   "cat": "Soukromý sektor",
   "w": 261,
   "h": 220,
-  "ink": 0.48327502608299255
+  "ink": 0.6380164623260498
  },
  "studio-w": {
   "name": "STUDIO W",
@@ -39,7 +39,14 @@
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 213,
-  "ink": 0.3095959722995758
+  "ink": 0.3095959424972534
+ },
+ "plexiweiss": {
+  "name": "PLEXIWEISS",
+  "cat": "Soukromý sektor",
+  "w": 221,
+  "h": 220,
+  "ink": 0.9893144369125366
  },
  "evektor": {
   "name": "EVEKTOR",
@@ -53,7 +60,7 @@
   "cat": "S podporou",
   "w": 640,
   "h": 134,
-  "ink": 0.21834078431129456
+  "ink": 0.21834081411361694
  },
  "radiohouse": {
   "name": "RADIOHOUSE",
@@ -67,7 +74,7 @@
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 115,
-  "ink": 0.19703517854213715
+  "ink": 0.19703519344329834
  },
  "dust-institute": {
   "name": "DUST INSTITUTE",
@@ -81,21 +88,28 @@
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 127,
-  "ink": 0.3455476462841034
+  "ink": 0.345547616481781
+ },
+ "thermvisia": {
+  "name": "Thermvisia",
+  "cat": "Soukromý sektor",
+  "w": 640,
+  "h": 219,
+  "ink": 0.565247654914856
  },
  "jihomoravsky-kraj": {
   "name": "Jihomoravský kraj",
   "cat": "S podporou",
   "w": 640,
   "h": 66,
-  "ink": 0.3355209529399872
+  "ink": 0.3355209231376648
  },
  "daniel-arms": {
   "name": "Daniel Arms",
   "cat": "Soukromý sektor",
   "w": 273,
   "h": 220,
-  "ink": 0.1308939903974533
+  "ink": 0.13089405000209808
  },
  "dassualt-systemes": {
   "name": "Dassualt Systemes",
@@ -109,42 +123,42 @@
   "cat": "Univerzity",
   "w": 640,
   "h": 213,
-  "ink": 0.18596459925174713
+  "ink": 0.18596458435058594
  },
  "strojirenstvi-cz": {
   "name": "STROJÍRENSTVÍ.CZ",
   "cat": "Mediální partneři",
   "w": 640,
   "h": 100,
-  "ink": 0.32512885332107544
+  "ink": 0.3251289129257202
  },
  "defence-consulting": {
   "name": "Defence Consulting",
   "cat": "S podporou",
-  "w": 277,
-  "h": 220,
-  "ink": 0.6383375525474548
+  "w": 640,
+  "h": 143,
+  "ink": 0.3852889835834503
  },
  "forbes": {
   "name": "FORBES",
   "cat": "Mediální partneři",
   "w": 640,
   "h": 166,
-  "ink": 0.40700286626815796
+  "ink": 0.40700289607048035
  },
  "aeroweb": {
   "name": "AEROWEB",
   "cat": "Mediální partneři",
   "w": 640,
   "h": 107,
-  "ink": 0.5136584639549255
+  "ink": 0.513658344745636
  },
  "kriz": {
   "name": "KŘÍŽ",
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 172,
-  "ink": 0.48632070422172546
+  "ink": 0.4863206446170807
  },
  "mesit": {
   "name": "MESIT",
@@ -179,14 +193,14 @@
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 175,
-  "ink": 0.24661071598529816
+  "ink": 0.24661077558994293
  },
  "kosmonautix": {
   "name": "Kosmonautix",
   "cat": "Mediální partneři",
   "w": 359,
   "h": 220,
-  "ink": 0.08449207246303558
+  "ink": 0.08449205756187439
  },
  "ceska-zbrojovka": {
   "name": "Česká zbrojovka",
@@ -207,7 +221,7 @@
   "cat": "Soukromý sektor",
   "w": 605,
   "h": 220,
-  "ink": 0.42950165271759033
+  "ink": 0.4295015037059784
  },
  "asociace-obranneho-a-bezpecnostniho-prumyslu": {
   "name": "Asociace obranného a bezpečnostního průmyslu",
@@ -221,98 +235,119 @@
   "cat": "S podporou",
   "w": 640,
   "h": 149,
-  "ink": 0.21878419816493988
+  "ink": 0.2187841385602951
+ },
+ "cizinecka-policie": {
+  "name": "Cizinecká Policie",
+  "cat": "Státní sektor",
+  "w": 188,
+  "h": 220,
+  "ink": 0.9499499201774597
  },
  "cvut": {
   "name": "ČVUT",
   "cat": "Univerzity",
   "w": 451,
   "h": 220,
-  "ink": 0.7670823335647583
+  "ink": 0.7670823931694031
  },
  "hilase": {
   "name": "HiLASE",
   "cat": "Soukromý sektor",
   "w": 293,
   "h": 220,
-  "ink": 0.5477219820022583
+  "ink": 0.5477227568626404
  },
  "safran-group": {
   "name": "SAFRAN Group",
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 134,
-  "ink": 0.2498428076505661
+  "ink": 0.24984270334243774
  },
  "aerospace-defence-meetings-brno": {
   "name": "Aerospace & Defence Meetings Brno",
   "cat": "Mediální partneři",
   "w": 640,
   "h": 138,
-  "ink": 0.3943944275379181
+  "ink": 0.39439424872398376
  },
  "univerzita-pardubice": {
   "name": "Univerzita Pardubice",
   "cat": "Univerzity",
   "w": 220,
   "h": 220,
-  "ink": 0.6673880219459534
+  "ink": 0.6673879027366638
  },
  "esa-technology-broker": {
   "name": "ESA Technology Broker",
   "cat": "S podporou",
   "w": 640,
   "h": 84,
-  "ink": 0.19828327000141144
+  "ink": 0.19828331470489502
  },
  "technologicke-centrum-praha": {
   "name": "Technologické Centrum Praha",
   "cat": "S podporou",
   "w": 640,
   "h": 197,
-  "ink": 0.2153235226869583
+  "ink": 0.21532346308231354
  },
  "univerzita-obrany": {
   "name": "Univerzita Obrany",
   "cat": "Univerzity",
-  "w": 193,
+  "w": 481,
   "h": 220,
-  "ink": 0.4260384738445282
+  "ink": 0.32731619477272034
  },
  "ostravska-univerzita": {
   "name": "Ostravská univerzita",
   "cat": "Univerzity",
   "w": 640,
   "h": 171,
-  "ink": 0.25566619634628296
+  "ink": 0.25566616654396057
+ },
+ "letecka-sluzba-pcr": {
+  "name": "Letecká služba PČR",
+  "cat": "Státní sektor",
+  "w": 316,
+  "h": 100,
+  "ink": 0.43862879276275635
  },
  "regionalni-hospodarska-komora-brno": {
   "name": "Regionální hospodářská komora Brno",
   "cat": "S podporou",
   "w": 640,
   "h": 181,
-  "ink": 0.12440070509910583
+  "ink": 0.12440072745084763
  },
  "brno-space-cluster": {
   "name": "Brno Space Cluster",
   "cat": "S podporou",
   "w": 640,
   "h": 158,
-  "ink": 0.1615951657295227
+  "ink": 0.1615951955318451
  },
  "outdoor-survival": {
   "name": "Outdoor survival",
   "cat": "Soukromý sektor",
   "w": 444,
   "h": 220,
-  "ink": 0.2602580487728119
+  "ink": 0.2602580785751343
+ },
+ "corty": {
+  "name": "Corty",
+  "cat": "Soukromý sektor",
+  "w": 237,
+  "h": 220,
+  "ink": 0.7842419147491455
  },
  "armada-ceske-republiky": {
   "name": "Armáda České Republiky",
   "cat": "Státní sektor",
   "w": 220,
   "h": 220,
-  "ink": 0.5920006036758423
+  "ink": 0.6243004202842712
  },
  "policie-ceske-republiky": {
   "name": "Policie České republiky",
@@ -326,21 +361,28 @@
   "cat": "Státní sektor",
   "w": 220,
   "h": 220,
-  "ink": 0.4310015141963959
+  "ink": 0.43098846077919006
  },
  "prepper-survival-care": {
   "name": "Prepper Survival Care",
   "cat": "Soukromý sektor",
   "w": 220,
   "h": 220,
-  "ink": 0.36041903495788574
+  "ink": 0.36041906476020813
  },
  "bkp-institut": {
   "name": "BKP Institut",
   "cat": "S podporou",
   "w": 246,
   "h": 220,
-  "ink": 0.27969011664390564
+  "ink": 0.27969008684158325
+ },
+ "vyzva-43": {
+  "name": "VÝZVA 43",
+  "cat": "S podporou",
+  "w": 640,
+  "h": 160,
+  "ink": 0.19166947901248932
  },
  "infrahex": {
   "name": "Infrahex",
@@ -354,35 +396,56 @@
   "cat": "S podporou",
   "w": 495,
   "h": 220,
-  "ink": 0.2004530280828476
+  "ink": 0.20045313239097595
+ },
+ "aero-vodochody": {
+  "name": "Aero Vodochody",
+  "cat": "Soukromý sektor",
+  "w": 461,
+  "h": 220,
+  "ink": 0.3194085657596588
  },
  "cooper-standard": {
   "name": "Cooper-Standard",
   "cat": "Soukromý sektor",
   "w": 582,
   "h": 220,
-  "ink": 0.1451086550951004
+  "ink": 0.1451086699962616
+ },
+ "ministerstvo-obrany": {
+  "name": "Ministerstvo obrany",
+  "cat": "S podporou",
+  "w": 482,
+  "h": 220,
+  "ink": 0.23134677112102509
+ },
+ "masarykova-univerzita": {
+  "name": "Masarykova univerzita",
+  "cat": "Univerzity",
+  "w": 485,
+  "h": 126,
+  "ink": 0.19465945661067963
  },
  "univerzita-palackeho": {
   "name": "Univerzita Palackého",
   "cat": "Univerzity",
   "w": 640,
   "h": 199,
-  "ink": 0.10256790369749069
+  "ink": 0.10256792604923248
  },
  "u-c-uas": {
   "name": "U&C UAS",
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 158,
-  "ink": 0.36347904801368713
+  "ink": 0.36347901821136475
  },
  "vojenska-nemocnice-brno": {
   "name": "Vojenská nemocnice Brno",
   "cat": "Státní sektor",
   "w": 222,
   "h": 220,
-  "ink": 0.463022381067276
+  "ink": 0.777067244052887
  },
  "vezenska-sluzba-cr": {
   "name": "Vězeňská služba ČR",
@@ -396,7 +459,7 @@
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 197,
-  "ink": 0.08613535761833191
+  "ink": 0.0861353725194931
  },
  "vut-brno": {
   "name": "VUT BRNO",
@@ -410,7 +473,14 @@
   "cat": "Univerzity",
   "w": 542,
   "h": 213,
-  "ink": 0.17647138237953186
+  "ink": 0.17647141218185425
+ },
+ "hasicsky-zachranny-sbor-cr": {
+  "name": "Hasičský záchranný sbor ČR",
+  "cat": "Státní sektor",
+  "w": 158,
+  "h": 220,
+  "ink": 0.8003349304199219
  },
  "svet-prumyslu": {
   "name": "Svět průmyslu",
@@ -424,14 +494,14 @@
   "cat": "S podporou",
   "w": 110,
   "h": 220,
-  "ink": 0.8848925232887268
+  "ink": 0.8848925828933716
  },
  "fairino": {
   "name": "Fairino",
   "cat": "Soukromý sektor",
   "w": 640,
   "h": 144,
-  "ink": 0.24202072620391846
+  "ink": 0.24202074110507965
  },
  "c-aero": {
   "name": "aero",
@@ -466,35 +536,35 @@
   "cat": "Klienti",
   "w": 360,
   "h": 122,
-  "ink": 0.5677056312561035
+  "ink": 0.5677056908607483
  },
  "c-gordic": {
   "name": "gordic",
   "cat": "Klienti",
   "w": 358,
   "h": 109,
-  "ink": 0.22952993214130402
+  "ink": 0.2295299470424652
  },
  "c-iveco": {
   "name": "iveco",
   "cat": "Klienti",
   "w": 275,
   "h": 126,
-  "ink": 0.13421182334423065
+  "ink": 0.13421180844306946
  },
  "c-msd": {
   "name": "msd",
   "cat": "Klienti",
   "w": 360,
   "h": 134,
-  "ink": 0.32402652502059937
+  "ink": 0.32402655482292175
  },
  "c-muni": {
   "name": "muni",
   "cat": "Klienti",
   "w": 351,
   "h": 102,
-  "ink": 0.3707370460033417
+  "ink": 0.37073707580566406
  },
  "c-pmi": {
   "name": "pmi",
@@ -543,6 +613,6 @@
   "cat": "Klienti",
   "w": 357,
   "h": 88,
-  "ink": 0.312740683555603
+  "ink": 0.3127407431602478
  }
 }

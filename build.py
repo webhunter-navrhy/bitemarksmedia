@@ -203,7 +203,7 @@ def build_partners():
         slug, logo = x["slug"], x.get("logo") or ""
         if logo and UPLOAD.match(logo) and (ROOT / logo).exists():
             raw = (ROOT / logo).read_bytes()
-            c = CACHE / "partners" / f"{h(raw)}.png"; cj = c.with_suffix(".json")
+            c = CACHE / "partners" / f"{h(raw)}-v2.png"; cj = c.with_suffix(".json")
             if not c.exists() or not cj.exists():
                 import sys; sys.path.insert(0, str(ROOT / "tools"))
                 import logo_mono
@@ -225,11 +225,13 @@ def build_partners():
         dst = DIST / "img" / "p" / f"{slug}.png"
         shutil.copy(f, dst)
         r = m["w"] / m["h"]
-        area = 13.0 * min(1.6, max(.7, (.3 / max(m["ink"], .05)) ** .35))  # hustá loga menší, řídká větší
-        w = min(10.5, (area * r) ** .5)
+        area = 19.5 * min(1.6, max(.75, (.3 / max(m["ink"], .05)) ** .3))  # hustá loga menší, řídká větší
+        w = min(12.0, (area * r) ** .5)
         hh = w / r
-        if hh > 4.2:
-            hh = 4.2; w = hh * r
+        if hh > 5.4:
+            hh = 5.4; w = hh * r
+        if r < 2.2 and hh < 5.2:   # odznaky a znaky (kulaté/čtvercové) – jinak vychází drobné
+            hh = 5.2; w = hh * r
         out.setdefault(x["cat"], []).append({"slug": slug, "name": x["name"], "w": m["w"], "h": m["h"], "cw": round(w, 2), "v": h(f.read_bytes())})
     return out
 
@@ -325,9 +327,18 @@ def lead_split(text: str):
     return [t[:m.start()], t[m.end():]] if m else [t, ""]
 
 
+# krátká slova, která podle české typografie nesmí zůstat na konci řádku (předložky, spojky)
+_NB = ("k|s|v|z|o|u|a|i|do|na|po|za|ze|ke|ve|se|od|ob|pro|při|pod|nad|před|přes|bez|mezi|kolem|podle|"
+       "ale|že|či|ani|aby|než|nebo|neboť|jak|kde|když|tak|jen|také|což|který|která|které")
+_NB_RE = re.compile(r"(?:(?<=^)|(?<=[\s(„\"'–—]))(" + _NB + r") (?=\S)", re.I)
+
+
 def nbsp(html: str) -> str:
-    """nezlomitelná mezera po jednopísmenných předložkách a spojkách (jen text mimo tagy)"""
-    return re.sub(r"(>[^<]*)", lambda m: re.sub(r"(?<=[\s(])([kKsSvVzZoOuUaAiI]) (?=\S)", "\\1\u00a0", m.group(1)), html)
+    """nezlomitelná mezera za krátkými předložkami a spojkami (jen text mimo tagy, mimo script/style)"""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", html, flags=re.S | re.I)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"(?<=>)([^<]+)", lambda m: _NB_RE.sub(lambda k: k.group(1) + "\u00a0", _NB_RE.sub(lambda k: k.group(1) + "\u00a0", m.group(1))), parts[i])
+    return "".join(parts)
 
 
 def main():
