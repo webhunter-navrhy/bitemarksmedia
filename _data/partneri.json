@@ -87,8 +87,9 @@
  },
  {
   "slug": "c-amsp",
-  "name": "AMSP ČR",
-  "cat": "Klienti"
+  "name": "PBS",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-amsp-cr-3opgy1.webp"
  },
  {
   "slug": "aeroklub-cr",
