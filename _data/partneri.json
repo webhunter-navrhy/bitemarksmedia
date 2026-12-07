@@ -400,5 +400,53 @@
   "slug": "cvut",
   "name": "ČVUT",
   "cat": "Univerzity"
+ },
+ {
+  "slug": "n-amsp-cr-lfr5dj",
+  "name": "AMSP ČR",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-r0szpm.webp"
+ },
+ {
+  "slug": "n-business-leaders-forum-fiyul2",
+  "name": "Business Leaders Forum",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-byj6j8.webp"
+ },
+ {
+  "slug": "n-asociace-rodinnych-firem-t29dg8",
+  "name": "Asociace rodinných firem",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-5qq2qb.webp"
+ },
+ {
+  "slug": "n-byznys-pro-spolecnost-r6bxaa",
+  "name": "Byznys pro společnost",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-vxm9lk.webp"
+ },
+ {
+  "slug": "n-business-and-professional-women-fwwspc",
+  "name": "Business and professional women",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-y31r0a.webp"
+ },
+ {
+  "slug": "n-svaz-personalistu-cr-nm2wle",
+  "name": "Svaz Personalistů ČR",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-u7sp1r.webp"
+ },
+ {
+  "slug": "n-asociace-personalistu-cr-l0upiw",
+  "name": "Asociace Personalistů ČR",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-00blxy.webp"
+ },
+ {
+  "slug": "n-studio-w-ppku8t",
+  "name": "Studio W",
+  "cat": "Platformy a instituce",
+  "logo": "img/uploads/2026-12/logo-8i69r6.webp"
  }
 ]
