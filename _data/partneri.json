@@ -1,10 +1,5 @@
 [
  {
-  "slug": "c-skoda",
-  "name": "Škoda Group",
-  "cat": "Klienti"
- },
- {
   "slug": "c-aero",
   "name": "Aero Vodochody",
   "cat": "Klienti"
@@ -14,6 +9,11 @@
   "name": "Omnipol Group",
   "cat": "Klienti",
   "logo": "img/uploads/2026-12/logo-omnipol-group-7f2h95.webp"
+ },
+ {
+  "slug": "c-skoda",
+  "name": "Škoda Group",
+  "cat": "Klienti"
  },
  {
   "slug": "c-iveco",
@@ -33,13 +33,15 @@
  },
  {
   "slug": "c-raynet",
-  "name": "Raynet",
-  "cat": "Klienti"
+  "name": "Česká Spořitelna",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-raynet-eshwz7.webp"
  },
  {
   "slug": "c-gordic",
-  "name": "Gordic",
-  "cat": "Klienti"
+  "name": "Kaufland",
+  "cat": "Klienti",
+  "logo": "img/uploads/2026-12/logo-gordic-l8xmhr.webp"
  },
  {
   "slug": "c-tece",
