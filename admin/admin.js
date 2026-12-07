@@ -813,7 +813,7 @@ function vOnas() {
 }
 
 /* ---------------------------------------------------------------- partneři */
-const PCATS = ['Klienti', 'Soukromý sektor', 'Státní sektor', 'S podporou', 'Univerzity', 'Platformy a instituce', 'Mediální partneři'];
+const PCATS = ['Klienti', 'Loga ASD FEST', 'Univerzity', 'Platformy a instituce', 'Mediální partneři'];
 function vPartneri() {
   const L = S.D.partneri;
   const A = T().partners_page;

@@ -94,12 +94,12 @@
  {
   "slug": "aeroklub-cr",
   "name": "Aeroklub ČR",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "aerorozvedka",
   "name": "AEROROZVĚDKA",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "aerospace-defence-meetings-brno",
@@ -114,93 +114,92 @@
  {
   "slug": "aircraft-industries",
   "name": "Aircraft Industries",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "aithel",
   "name": "AITHEL",
-  "cat": "Soukromý sektor"
- },
- {
-  "slug": "api",
-  "name": "API",
-  "cat": "S podporou"
- },
- {
-  "slug": "armada-ceske-republiky",
-  "name": "Armáda České Republiky",
-  "cat": "Státní sektor",
-  "logo": "img/uploads/2026-12/logo-armada-ceske-republiky-5sghed.webp"
- },
- {
-  "slug": "asociace-obranneho-a-bezpecnostniho-prumyslu",
-  "name": "Asociace obranného a bezpečnostního průmyslu",
-  "cat": "S podporou"
- },
- {
-  "slug": "bkp-institut",
-  "name": "BKP Institut",
-  "cat": "S podporou"
- },
- {
-  "slug": "brno-space-cluster",
-  "name": "Brno Space Cluster",
-  "cat": "S podporou"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "cooper-standard",
   "name": "Cooper-Standard",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "daniel-arms",
   "name": "Daniel Arms",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "dassualt-systemes",
   "name": "Dassualt Systemes",
-  "cat": "Soukromý sektor"
- },
- {
-  "slug": "defence-consulting",
-  "name": "Defence Consulting",
-  "cat": "S podporou"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "dust-institute",
   "name": "DUST INSTITUTE",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "era",
   "name": "ERA",
-  "cat": "Soukromý sektor"
- },
- {
-  "slug": "esa-technology-broker",
-  "name": "ESA Technology Broker",
-  "cat": "S podporou"
- },
- {
-  "slug": "esero",
-  "name": "ESERO",
-  "cat": "S podporou"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "evektor",
   "name": "EVEKTOR",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "fairino",
   "name": "Fairino",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "fakescape",
   "name": "FAKESCAPE",
-  "cat": "Soukromý sektor"
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "grapecare",
+  "name": "GRAPECARE",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "hilase",
+  "name": "HiLASE",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "infrahex",
+  "name": "Infrahex",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "kriz",
+  "name": "KŘÍŽ",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "life-save-cards",
+  "name": "LIFE SAVE CARDS",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "lom-praha",
+  "name": "LOM PRAHA",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "manpowergroup",
+  "name": "ManpowerGroup",
+  "cat": "Loga ASD FEST"
+ },
+ {
+  "slug": "mesit",
+  "name": "MESIT",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "forbes",
@@ -208,24 +207,24 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "grapecare",
-  "name": "GRAPECARE",
-  "cat": "Soukromý sektor"
+  "slug": "omnipol-defence",
+  "name": "Omnipol Defence",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "hilase",
-  "name": "HiLASE",
-  "cat": "Soukromý sektor"
+  "slug": "omnipol-group",
+  "name": "Omnipol Group",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "infrahex",
-  "name": "Infrahex",
-  "cat": "Soukromý sektor"
+  "slug": "outdoor-survival",
+  "name": "Outdoor survival",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "jihomoravsky-kraj",
-  "name": "Jihomoravský kraj",
-  "cat": "S podporou"
+  "slug": "pbs",
+  "name": "PBS",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "kosmonautix",
@@ -233,55 +232,56 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "kriz",
-  "name": "KŘÍŽ",
-  "cat": "Soukromý sektor"
+  "slug": "prepper-survival-care",
+  "name": "Prepper Survival Care",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "life-save-cards",
-  "name": "LIFE SAVE CARDS",
-  "cat": "Soukromý sektor"
+  "slug": "safran-group",
+  "name": "SAFRAN Group",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "lom-praha",
-  "name": "LOM PRAHA",
-  "cat": "Soukromý sektor"
+  "slug": "studio-w",
+  "name": "STUDIO W",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "magistrat-mesta-brna",
-  "name": "Magistrát města Brna",
-  "cat": "S podporou"
+  "slug": "u-c-uas",
+  "name": "U&C UAS",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "manpowergroup",
-  "name": "ManpowerGroup",
-  "cat": "Soukromý sektor"
+  "slug": "ceska-zbrojovka",
+  "name": "Česká zbrojovka",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "mesit",
-  "name": "MESIT",
-  "cat": "Soukromý sektor"
+  "slug": "armada-ceske-republiky",
+  "name": "Armáda České Republiky",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-armada-ceske-republiky-5sghed.webp"
  },
  {
-  "slug": "ministerstvo-prumyslu-a-obchodu",
-  "name": "Ministerstvo průmyslu a obchodu",
-  "cat": "S podporou",
-  "logo": "img/uploads/2026-12/logo-ministerstvo-prumyslu-a-obchodu-ugrvyg.webp"
+  "slug": "policie-ceske-republiky",
+  "name": "Policie České republiky",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "moravsky-letecky-klastr",
-  "name": "Moravský letecký klastr",
-  "cat": "S podporou"
+  "slug": "vojenska-nemocnice-brno",
+  "name": "Vojenská nemocnice Brno",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-vojenska-nemocnice-brno-n6x18b.webp"
  },
  {
-  "slug": "omnipol-defence",
-  "name": "Omnipol Defence",
-  "cat": "Soukromý sektor"
+  "slug": "vojenska-policie",
+  "name": "Vojenská Policie",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "omnipol-group",
-  "name": "Omnipol Group",
-  "cat": "Soukromý sektor"
+  "slug": "vezenska-sluzba-cr",
+  "name": "Vězeňská služba",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "ostravska-univerzita",
@@ -289,24 +289,27 @@
   "cat": "Univerzity"
  },
  {
-  "slug": "outdoor-survival",
-  "name": "Outdoor survival",
-  "cat": "Soukromý sektor"
+  "slug": "n-hasicsky-zachranny-sbor-or7c7z",
+  "name": "Hasičský záchranný sbor",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-agpydf.webp"
  },
  {
-  "slug": "pbs",
-  "name": "PBS",
-  "cat": "Soukromý sektor"
+  "slug": "n-letecka-sluzba-pcr-c0bh56",
+  "name": "Letecká služba PČR",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-8603zi.webp"
  },
  {
-  "slug": "policie-ceske-republiky",
-  "name": "Policie České republiky",
-  "cat": "Státní sektor"
+  "slug": "n-cizinecka-police-gns0pv",
+  "name": "Cizinecká Police",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-f1qidp.webp"
  },
  {
-  "slug": "prepper-survival-care",
-  "name": "Prepper Survival Care",
-  "cat": "Soukromý sektor"
+  "slug": "api",
+  "name": "API",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "radiohouse",
@@ -314,14 +317,14 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "regionalni-hospodarska-komora-brno",
-  "name": "Regionální hospodářská komora Brno",
-  "cat": "S podporou"
+  "slug": "asociace-obranneho-a-bezpecnostniho-prumyslu",
+  "name": "Asociace obranného a bezpečnostního průmyslu",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "safran-group",
-  "name": "SAFRAN Group",
-  "cat": "Soukromý sektor"
+  "slug": "bkp-institut",
+  "name": "BKP Institut",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "slezska-univerzita",
@@ -335,9 +338,9 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "studio-w",
-  "name": "STUDIO W",
-  "cat": "Soukromý sektor"
+  "slug": "brno-space-cluster",
+  "name": "Brno Space Cluster",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "svet-prumyslu",
@@ -345,14 +348,14 @@
   "cat": "Mediální partneři"
  },
  {
-  "slug": "technologicke-centrum-praha",
-  "name": "Technologické Centrum Praha",
-  "cat": "S podporou"
+  "slug": "defence-consulting",
+  "name": "Defence Consulting",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "u-c-uas",
-  "name": "U&C UAS",
-  "cat": "Soukromý sektor"
+  "slug": "esa-technology-broker",
+  "name": "ESA Technology Broker",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "univerzita-obrany",
@@ -372,15 +375,14 @@
   "logo": "img/uploads/2026-12/logo-univerzita-pardubice-h55p7s.webp"
  },
  {
-  "slug": "vojenska-nemocnice-brno",
-  "name": "Vojenská nemocnice Brno",
-  "cat": "Státní sektor",
-  "logo": "img/uploads/2026-12/logo-vojenska-nemocnice-brno-n6x18b.webp"
+  "slug": "esero",
+  "name": "ESERO",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "vojenska-policie",
-  "name": "Vojenská Policie",
-  "cat": "Státní sektor"
+  "slug": "jihomoravsky-kraj",
+  "name": "Jihomoravský kraj",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "vut-brno",
@@ -388,9 +390,9 @@
   "cat": "Univerzity"
  },
  {
-  "slug": "vezenska-sluzba-cr",
-  "name": "Vězeňská služba",
-  "cat": "Státní sektor"
+  "slug": "magistrat-mesta-brna",
+  "name": "Magistrát města Brna",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "vsb-ostrava",
@@ -398,9 +400,10 @@
   "cat": "Univerzity"
  },
  {
-  "slug": "ceska-zbrojovka",
-  "name": "Česká zbrojovka",
-  "cat": "Soukromý sektor"
+  "slug": "ministerstvo-prumyslu-a-obchodu",
+  "name": "Ministerstvo průmyslu a obchodu",
+  "cat": "Loga ASD FEST",
+  "logo": "img/uploads/2026-12/logo-ministerstvo-prumyslu-a-obchodu-ugrvyg.webp"
  },
  {
   "slug": "cvut",
@@ -462,22 +465,19 @@
   "logo": "img/uploads/2026-12/logo-kbn9qr.webp"
  },
  {
-  "slug": "n-hasicsky-zachranny-sbor-or7c7z",
-  "name": "Hasičský záchranný sbor",
-  "cat": "Státní sektor",
-  "logo": "img/uploads/2026-12/logo-agpydf.webp"
+  "slug": "moravsky-letecky-klastr",
+  "name": "Moravský letecký klastr",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "n-letecka-sluzba-pcr-c0bh56",
-  "name": "Letecká služba PČR",
-  "cat": "Státní sektor",
-  "logo": "img/uploads/2026-12/logo-8603zi.webp"
+  "slug": "regionalni-hospodarska-komora-brno",
+  "name": "Regionální hospodářská komora Brno",
+  "cat": "Loga ASD FEST"
  },
  {
-  "slug": "n-cizinecka-police-gns0pv",
-  "name": "Cizinecká Police",
-  "cat": "Státní sektor",
-  "logo": "img/uploads/2026-12/logo-f1qidp.webp"
+  "slug": "technologicke-centrum-praha",
+  "name": "Technologické Centrum Praha",
+  "cat": "Loga ASD FEST"
  },
  {
   "slug": "n-vscht-a5bftx",
@@ -488,7 +488,7 @@
  {
   "slug": "n-ministerstvo-obrany-lnd3y6",
   "name": "Ministerstvo obrany",
-  "cat": "S podporou",
+  "cat": "Loga ASD FEST",
   "logo": "img/uploads/2026-12/logo-2usuak.webp"
  }
 ]
