@@ -1189,6 +1189,26 @@
  },
  "supplements": [
   {
+   "slug": "business-minds",
+   "name": "Business minds",
+   "date": "prosinec 2026",
+   "desc": "Příloha \"Business minds\" přináší rozhovory s osobnostmi, které utváří podobu českého byznysu napříč sektory. Inspirujte se, seznamte se, buďte v obraze.",
+   "pages": [
+    "img/uploads/2026-12/business-minds-str-cuzzhp.webp",
+    "img/uploads/2026-12/business-minds-str-sf2z42.webp",
+    "img/uploads/2026-12/business-minds-str-ztmmwf.webp",
+    "img/uploads/2026-12/business-minds-str-ximhpa.webp",
+    "img/uploads/2026-12/business-minds-str-089yyf.webp",
+    "img/uploads/2026-12/business-minds-str-d24j7m.webp",
+    "img/uploads/2026-12/business-minds-str-ko3as7.webp",
+    "img/uploads/2026-12/business-minds-str-5jctl9.webp",
+    "img/uploads/2026-12/business-minds-str-eewajg.webp",
+    "img/uploads/2026-12/business-minds-str-4qwxry.webp",
+    "img/uploads/2026-12/business-minds-str-zt1ysz.webp",
+    "img/uploads/2026-12/business-minds-str-45171m.webp"
+   ]
+  },
+  {
    "slug": "genz",
    "name": "Generace Z",
    "date": "",
@@ -1222,26 +1242,6 @@
    "date": "",
    "desc": "Prémiová příloha ve Forbes zaměřená na kariéru a trh práce – kde se firmy potkávají s budoucími kolegy.",
    "pages": []
-  },
-  {
-   "slug": "business-minds",
-   "name": "Business minds",
-   "date": "prosinec 2026",
-   "desc": "Příloha \"Business minds\" přináší rozhovory s osobnostmi, které utváří podobu českého byznysu napříč sektory. Inspirujte se, seznamte se, buďte v obraze.",
-   "pages": [
-    "img/uploads/2026-12/business-minds-str-cuzzhp.webp",
-    "img/uploads/2026-12/business-minds-str-sf2z42.webp",
-    "img/uploads/2026-12/business-minds-str-ztmmwf.webp",
-    "img/uploads/2026-12/business-minds-str-ximhpa.webp",
-    "img/uploads/2026-12/business-minds-str-089yyf.webp",
-    "img/uploads/2026-12/business-minds-str-d24j7m.webp",
-    "img/uploads/2026-12/business-minds-str-ko3as7.webp",
-    "img/uploads/2026-12/business-minds-str-5jctl9.webp",
-    "img/uploads/2026-12/business-minds-str-eewajg.webp",
-    "img/uploads/2026-12/business-minds-str-4qwxry.webp",
-    "img/uploads/2026-12/business-minds-str-zt1ysz.webp",
-    "img/uploads/2026-12/business-minds-str-45171m.webp"
-   ]
   }
  ]
 }
