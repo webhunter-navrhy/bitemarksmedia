@@ -1222,6 +1222,14 @@
    "date": "",
    "desc": "Prémiová příloha ve Forbes zaměřená na kariéru a trh práce – kde se firmy potkávají s budoucími kolegy.",
    "pages": []
+  },
+  {
+   "slug": "business-minds",
+   "name": "Business minds",
+   "date": "prosinec 2026",
+   "desc": "Příloha \"Business minds\" přináší rozhovory s osobnostmi, které utváří podobu českého byznysu napříč sektory. Inspirujte se, seznamte se, buďte v obraze.",
+   "pages": [],
+   "skryt": true
   }
  ]
 }
