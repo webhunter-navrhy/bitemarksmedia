@@ -36,6 +36,7 @@ const IC = {
   search: I('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
   text: I('<path d="M5 6h14M5 11h14M5 16h9"/>'),
   gear: I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8 2 2 0 1 1-2.8 2.8 1.7 1.7 0 0 0-2.8 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.8-1.2 2 2 0 1 1-2.8-2.8A1.7 1.7 0 0 0 3.3 14a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.8 2 2 0 1 1 2.8-2.8A1.7 1.7 0 0 0 10 3.3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.8 1.2 2 2 0 1 1 2.8 2.8A1.7 1.7 0 0 0 20.7 10a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.3 1z"/>'),
+  legal: I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
   help: I('<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h0"/>'),
   ext: I('<path d="M14 4h6v6M20 4L10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
   menu: I('<path d="M4 7h16M4 12h16M4 17h16"/>'),
@@ -479,7 +480,7 @@ const NAV = [
   ['uvod', 'Úvodní stránka', 'text', 'cs'], ['prace', 'Projekty', 'work', 'cs'], ['prilohy', 'Přílohy', 'mag', 'cs'], ['pribehy', 'Příběhy klientů', 'story', 'cs'],
   ['reference', 'Reference', 'quote', 'cs'], ['sluzby', 'Služby', 'layers', 'cs'], ['built', 'Built by', 'spark', 'cs'],
   ['journal', 'Journal', 'book', 'cs'], ['onas', 'O nás a kancelář', 'users', 'cs'], ['partneri', 'Spolupracujeme s (loga)', 'grid', 'partneri'],
-  ['kontakty', 'Kontakty', 'phone', 'spolecne'], ['seo', 'Vyhledávače', 'search', 'cs'], ['-'],
+  ['kontakty', 'Kontakty', 'phone', 'spolecne'], ['seo', 'Vyhledávače', 'search', 'cs'], ['pravni', 'Právní dokumenty', 'legal', 'cs'], ['-'],
   ['napoveda', 'Návod', 'help'], ['nastaveni', 'Heslo a odhlášení', 'gear'],
 ];
 
@@ -872,6 +873,25 @@ function vSeo() {
       return card(t, null, fText(P, 'title', 'Titulek', { on: upd }), fText(P, 'description', 'Popis', { multi: true, rows: 3, on: upd }), cnt); }));
 }
 
+/* ---------------------------------------------------------------- právní dokumenty */
+function vPravni() {
+  const L = T();
+  if (!L.legal) { view('Právní dokumenty', null, note('Texty zatím nejsou připravené.')); return; }
+  const G = L.legal, CB = G.cookiebar;
+  const fmt = '<b>Formátování:</b> <code>## Nadpis oddílu</code> · <code>### Podnadpis</code> · odstavec začínající číslem <code>5.1</code> se odsadí jako článek · <code>- odrážka</code> nebo <code>- a) písmeno</code> · <code>**tučně**</code> · odkaz <code>[text](https://…)</code> · tabulka řádky <code>| Název | Účel | Platnost</code>. Odstavce oddělte prázdným řádkem.';
+  view('Právní dokumenty', 'Obchodní podmínky, ochrana osobních údajů a cookies. Odkazy na ně jsou v patičce každé stránky. Datum platnosti po změně přepište.',
+    langBar(), note(fmt),
+    ...G.docs.map((d) => card(d.label + ' – /' + (EN() ? 'en/' : '') + d.slug + '/', null,
+      row2(fText(d, 'label', 'Název v patičce'), fText(d, 'valid', 'Platné od')),
+      fText(d, 'h1', 'Nadpis stránky', { hint: ACC }),
+      EN() && d.note !== undefined ? fText(d, 'note', 'Poznámka nad textem', { multi: true, rows: 2 }) : null,
+      fText(d, 'body', 'Text dokumentu', { multi: true, rows: 22, hint: EN() ? 'Když necháte prázdné, ukáže se na anglickém webu česká verze.' : null }),
+      row2(fText(d, 'title', 'Titulek pro Google'), fText(d, 'description', 'Popis pro Google')))),
+    card('Cookie lišta', 'Lišta se ukáže při první návštěvě. Mapu Google a videa YouTube web načte až se souhlasem.',
+      ...fields(CB, [['title', 'Nadpis'], ['text', 'Text', 'm'], ['accept', 'Tlačítko: přijmout vše'], ['reject', 'Tlačítko: jen nezbytné'], ['settings', 'Tlačítko: nastavení'], ['save', 'Tlačítko: uložit volbu'],
+        ['necessary', 'Nezbytné – název'], ['necessary_d', 'Nezbytné – popis'], ['external', 'Externí obsah – název'], ['external_d', 'Externí obsah – popis'], ['footer_link', 'Odkaz v patičce'], ['map_allow', 'Tlačítko na mapě']])));
+}
+
 function vNapoveda() {
   view('Návod', null,
     card('Nový projekt', null, h('div.help', { html: '<ol><li>Otevřete <b>Projekty</b> a dole klikněte na <b>Přidat projekt</b>.</li><li>Vyplňte nadpis, klienta, perex a bloky příběhu. Nahrajte hlavní fotku a galerii (můžete vybrat víc fotek najednou).</li><li>Až bude hotový, odškrtněte <b>Skrýt na webu</b> a dole klikněte na <b>Uložit změny</b>.</li><li>Přepněte nahoře na <b>English</b>, rozklikněte projekt a klikněte na <b>Vytvořit anglickou verzi</b> – pak přeložte texty.</li></ol>' })),
@@ -924,7 +944,7 @@ function updateSavebar() {
   bar.querySelector('span').textContent = S.saving ? 'Ukládám…' : `Neuložené změny: ${keys.map((k) => LABEL[k]).join(', ')}`;
   bar.querySelectorAll('button').forEach((b) => { b.disabled = S.saving; });
 }
-const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, prace: vPrace, prilohy: vPrilohy, pribehy: vPribehy, reference: vReference, sluzby: vSluzby, built: vBuilt, journal: vJournal, onas: vOnas, partneri: vPartneri, kontakty: vKontakty, seo: vSeo, napoveda: vNapoveda, nastaveni: vSettings };
+const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, prace: vPrace, prilohy: vPrilohy, pribehy: vPribehy, reference: vReference, sluzby: vSluzby, built: vBuilt, journal: vJournal, onas: vOnas, partneri: vPartneri, kontakty: vKontakty, seo: vSeo, pravni: vPravni, napoveda: vNapoveda, nastaveni: vSettings };
 function route() {
   const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
   (VIEWS[id] || vDash)(arg);

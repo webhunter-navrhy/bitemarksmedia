@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% import '_m.html' as m with context %}
+{% set G = t.legal %}
+{% set D = doc %}
+{% block title %}{{ D.title or (D.h1 ~ ' | Bite Marks Media') }}{% endblock %}
+{% block description %}{{ D.description }}{% endblock %}
+{% block main %}
+<section class="phero legal-hero">
+  <div class="wrap">
+    {{ m.crumbs([('', D.label)]) }}
+    <p class="lbl phero-k">{{ G.kicker }}</p>
+    <h1 class="phero-h1 phero-h1-md">{{ D.h1 | acc }}</h1>
+    <div class="legal-meta">
+      {% if D.valid %}<p><span class="lbl">{{ G.valid }}</span> {{ D.valid }}</p>{% endif %}
+      <nav class="legal-tabs" aria-label="{{ G.other }}">{% for o in G.docs %}<a href="{{ m.href(o.slug ~ '/') }}"{% if o.slug == D.slug %} aria-current="page"{% endif %}>{{ o.label }}</a>{% endfor %}</nav>
+    </div>
+  </div>
+</section>
+<section class="legal">
+  <div class="wrap legal-grid">
+    {% if D.toc %}
+    <aside class="legal-toc">
+      <p class="lbl">{{ G.toc }}</p>
+      <ol role="list">{% for id, label in D.toc %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}</ol>
+      {% if D.print %}<button class="tlink legal-print" type="button" onclick="print()">{{ G.print }}</button>{% endif %}
+    </aside>
+    {% endif %}
+    <article class="legal-body{% if not D.toc %} legal-body-solo{% endif %}"{% if D.body_lang %} lang="{{ D.body_lang }}"{% endif %}>
+      {% if D.note %}<p class="legal-note" lang="{{ t.lang }}">{{ D.note }}</p>{% endif %}
+      {{ D.html | safe }}
+      {% if D.slug == 'cookies' %}<p><button class="btn btn-gloss btn-sm" type="button" data-cookie-open lang="{{ t.lang }}"><span>{{ G.cookiebar.footer_link }}</span></button></p>{% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

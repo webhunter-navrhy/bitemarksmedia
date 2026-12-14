@@ -1,0 +1,15 @@
+{% set CB = t.legal.cookiebar %}
+<div class="cbar" id="cbar" role="dialog" aria-modal="false" aria-labelledby="cbar-h" hidden>
+  <p class="cbar-h" id="cbar-h">{{ CB.title }}</p>
+  <p class="cbar-t">{{ CB.text }} <a href="{{ base }}{{ pre }}cookies/">{{ CB.more }}</a></p>
+  <div class="cbar-set" id="cbar-set" hidden>
+    <label class="cbar-opt"><input type="checkbox" checked disabled><span><b>{{ CB.necessary }}</b><small>{{ CB.necessary_d }}</small></span></label>
+    <label class="cbar-opt"><input type="checkbox" id="cbar-ext"><span><b>{{ CB.external }}</b><small>{{ CB.external_d }}</small></span></label>
+  </div>
+  <div class="cbar-btns">
+    <button class="cbar-b cbar-b-ghost" type="button" data-cb="settings">{{ CB.settings }}</button>
+    <button class="cbar-b cbar-b-ghost" type="button" data-cb="reject">{{ CB.reject }}</button>
+    <button class="cbar-b cbar-b-save" type="button" data-cb="save" hidden>{{ CB.save }}</button>
+    <button class="cbar-b cbar-b-main" type="button" data-cb="accept">{{ CB.accept }}</button>
+  </div>
+</div>

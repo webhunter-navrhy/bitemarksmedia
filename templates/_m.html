@@ -195,11 +195,14 @@
       <figure class="of of-a">{{ pic(A.office_imgs[0], A.office_alts[0], '(min-width: 900px) 46vw, 94vw') }}</figure>
       <figure class="of of-b">{{ pic(A.office_imgs[1], A.office_alts[1], '(min-width: 900px) 22vw, 46vw') }}</figure>
       <figure class="of of-c">{{ pic(A.office_imgs[2], A.office_alts[2], '(min-width: 900px) 22vw, 46vw') }}</figure>
+      <div class="of-map-w">
       <a class="of-map" href="https://www.google.com/maps/dir/?api=1&destination={{ q | urlencode }}" target="_blank" rel="noopener" aria-label="{{ A.office_route }}: {{ q }}">
-        <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s{{ q | replace(' ', '+') | urlencode | replace('%2B', '+') }}!6i16!3m1!1s{{ t.lang }}!5m1!1s{{ t.lang }}" title="{{ A.office_map }}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe data-src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s{{ q | replace(' ', '+') | urlencode | replace('%2B', '+') }}!6i16!3m1!1s{{ t.lang }}!5m1!1s{{ t.lang }}" title="{{ A.office_map }}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <span class="of-pin" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="none"><ellipse cx="100" cy="100" rx="96" ry="94"/></svg><i></i></span>
         <span class="of-route">{{ A.office_route }} {{ arrow() }}</span>
       </a>
+      <button class="of-map-allow" type="button" data-cookie-open>{{ t.legal.cookiebar.map_allow }}</button>
+      </div>
     </div>
     <p class="of-note">{{ A.office_note }}</p>
     <div class="office-info">

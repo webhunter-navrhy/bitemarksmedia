@@ -341,6 +341,76 @@ def nbsp(html: str) -> str:
     return "".join(parts)
 
 
+# ---------------------------------------------------------------- právní texty (VOP, GDPR, cookies) – jednoduchý markdown z administrace
+def _slugify(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60] or "oddil"
+
+
+def legal_md(text: str, link_pre: str):
+    """## nadpis, ### podnadpis, 5.1 číslovaný odstavec, - odrážka / - a) písmeno, | tabulka |, **tučně**, [odkaz](/gdpr/)"""
+    def inline(s: str) -> str:
+        s = str(escape(s.strip()))
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        def lnk(mm):
+            url = mm.group(2)
+            if url.startswith("/") and not url.startswith("//"):
+                return f'<a href="{BASE}{link_pre}{url[1:]}">{mm.group(1)}</a>'
+            return f'<a href="{url}" target="_blank" rel="noopener">{mm.group(1)}</a>'
+        return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lnk, s)
+    out, toc, ids = [], [], set()
+    lines = (text or "").replace("\r\n", "\n").split("\n")
+    i, n = 0, len(lines)
+    while i < n:
+        l = lines[i].rstrip()
+        if not l.strip():
+            i += 1; continue
+        if l.startswith("## "):
+            t = l[3:].strip(); hid = _slugify(t)
+            while hid in ids: hid += "-2"
+            ids.add(hid); toc.append((hid, re.sub(r"\*\*", "", t)))
+            out.append(f'<h2 id="{hid}">{inline(t)}</h2>'); i += 1; continue
+        if l.startswith("### "):
+            out.append(f"<h3>{inline(l[4:])}</h3>"); i += 1; continue
+        if l.lstrip().startswith("|"):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                cells = [x.strip() for x in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-{2,}:?", x) for x in cells if x):
+                    rows.append(cells)
+                i += 1
+            if rows:
+                head, body = rows[0], rows[1:]
+                out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{inline(x)}</th>" for x in head) + "</tr></thead><tbody>"
+                           + "".join("<tr>" + "".join(f"<td>{inline(x)}</td>" for x in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            continue
+        if re.match(r"^\s*[-•]\s+", l):
+            items = []
+            while i < n:
+                cur = lines[i].rstrip()
+                if not cur.strip():
+                    j = i
+                    while j < n and not lines[j].strip(): j += 1
+                    if j < n and re.match(r"^\s*[-•]\s+", lines[j]): i = j; continue
+                    break
+                mm = re.match(r"^\s*[-•]\s+(.*)$", cur)
+                if not mm: break
+                body = mm.group(1); i += 1
+                while i < n and lines[i].strip() and not re.match(r"^\s*([-•]\s|\||#)", lines[i]):
+                    body += " " + lines[i].strip(); i += 1
+                a = re.match(r"^([a-z]{1,2}\))\s+(.*)$", body)
+                items.append(f'<li class="alpha"><span class="cl-n">{a.group(1)}</span><span>{inline(a.group(2))}</span></li>' if a else f"<li>{inline(body)}</li>")
+            out.append('<ul role="list">' + "".join(items) + "</ul>"); continue
+        para = [l.strip()]; i += 1
+        while i < n and lines[i].strip() and not re.match(r"^\s*([-•]\s|\||#)", lines[i]) and not re.match(r"^\d+\.\d+\.?\s", lines[i].strip()):
+            para.append(lines[i].strip()); i += 1
+        p = " ".join(para)
+        cl = re.match(r"^(\d+\.\d+\.?)\s+(.*)$", p)
+        out.append(f'<p class="cl"><span class="cl-n">{cl.group(1).rstrip(".")}</span><span>{inline(cl.group(2))}</span></p>' if cl else f"<p>{inline(p)}</p>")
+    return Markup("\n".join(out)), toc
+
+
 def main():
     COMMON, CZ, EN = load_data()
     if DIST.exists():
@@ -443,6 +513,18 @@ def main():
         page("partners.html", "spolupracujeme")
         page("about.html", "o-nas")
         page("contact.html", "kontakt")
+        # právní stránky: anglická verze bez vlastního textu ukáže český (VOP jsou závazné česky)
+        cz_docs = {d["slug"]: d for d in CZ.get("legal", {}).get("docs", [])}
+        for d in t.get("legal", {}).get("docs", []):
+            body, body_lang = d.get("body") or "", None
+            if not body.strip() and pre:
+                body, body_lang = cz_docs.get(d["slug"], {}).get("body", ""), "cs"
+            html_, toc = legal_md(body, pre)
+            page("legal.html", d["slug"], doc={**d, "html": html_, "toc": toc if len(toc) >= 3 else [], "body_lang": body_lang})
+        if pre == "":
+            # stará adresa zásad cookies z WordPressu
+            old = DIST / "zasady-pouzivani-souboru-cookies" / "index.html"; old.parent.mkdir(parents=True, exist_ok=True)
+            old.write_text(f'<!doctype html><meta charset="utf-8"><link rel="canonical" href="{SITE_URL}cookies/"><meta http-equiv="refresh" content="0;url={BASE}cookies/"><title>Cookies | Bite Marks Media</title>')
     # administrace (cache busting jako na webu) + knihovna fotek pro výběr + verze pro hlídání zveřejnění
     adm = ROOT / "admin"
     if adm.exists():

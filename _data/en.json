@@ -71,7 +71,7 @@
   "hours": "Mon–Fri 9:00–17:00",
   "legal_ico": "Company ID",
   "legal_dic": "VAT ID",
-  "note": "New website concept · preview",
+  "note": "",
   "play_video": "Play video"
  },
  "v4": {
@@ -1203,5 +1203,60 @@
    "date": "",
    "desc": "A premium Forbes supplement on careers and the job market – where companies meet their future colleagues."
   }
- ]
+ ],
+ "legal": {
+  "kicker": "Legal",
+  "valid": "Valid from",
+  "toc": "Contents",
+  "print": "Print / save as PDF",
+  "other": "Documents",
+  "docs": [
+   {
+    "slug": "vop",
+    "label": "Terms & Conditions",
+    "h1": "General terms and *conditions*",
+    "title": "General Terms and Conditions | Bite Marks Media",
+    "description": "General terms and conditions of Bite Marks Media s.r.o. for advertising, PR, content marketing, marketing subscriptions and events.",
+    "valid": "30 September 2025",
+    "print": true,
+    "body": "",
+    "note": "Our general terms and conditions are published in Czech, and the Czech version is binding. If you need an English translation, write to us and we will send it."
+   },
+   {
+    "slug": "gdpr",
+    "label": "Privacy Policy",
+    "h1": "Privacy *policy*",
+    "title": "Privacy Policy | Bite Marks Media",
+    "description": "How Bite Marks Media s.r.o. processes clients' personal data under the GDPR – scope, purpose, retention and your rights.",
+    "valid": "11 November 2025",
+    "print": true,
+    "body": "This document describes how Bite Marks Media s.r.o. handles the personal data of its clients in accordance with Regulation (EU) 2016/679 of the European Parliament and of the Council on the protection of natural persons (GDPR).\n\n## 1. Data controller\n\n- Controller: Bite Marks Media s.r.o.\n- Registered office: Příčná 1892/4, 110 00 Prague, Czech Republic\n- Company ID (IČO): 23672161\n- VAT ID: CZ23672161\n- E-mail: valerie.cizkova@bitemarks.cz\n- Phone: +420 773 515 703\n\nThe data controller (the “controller”) is responsible for ensuring that personal data are processed in accordance with applicable law.\n\n## 2. Purposes of processing\n\nWe process your personal data in order to:\n\n- keep records related to our business and business cases,\n- run our ordering and client system,\n- manage client directories,\n- prepare reports for public authorities,\n- handle accounting and tax operations,\n- record complaints and suggestions,\n- keep lists of discarded documentation,\n- record income, expenses and payments received,\n- send commercial communications (based on your consent).\n\n## 3. Legal basis\n\n- compliance with legal obligations (e.g. the Accounting Act, tax laws, the Consumer Protection Act),\n- performance of a contract under which we provide our services,\n- your consent to receiving commercial communications.\n\n## 4. Recipients of personal data\n\nPersonal data may be disclosed to:\n\n- public authorities, where required by law,\n- our contractual processors (e.g. accounting services, IT support), only on the basis of data processing agreements.\n\nWe do not transfer personal data abroad or to international organisations.\n\n## 5. Retention period\n\nWe keep personal data:\n\n- for the period required by law,\n- for the duration of the contractual relationship,\n- and for one year after it ends, unless the law requires otherwise.\n\n## 6. Your rights\n\n- **Right of access** – you may ask what data we process about you.\n- **Right to rectification** – you may ask us to correct inaccurate or outdated data.\n- **Right to restriction of processing** – in certain cases you may ask that your data only be stored and not processed further.\n- **Right to erasure (“to be forgotten”)** – you may ask us to erase your personal data unless we are legally required to keep it.\n- **Right to data portability** – you may ask us to transfer your data to another controller (where the nature of the processing allows).\n- **Right to lodge a complaint** – if you believe we process your data unlawfully, you may lodge a complaint with the Office for Personal Data Protection (ÚOOÚ), Pplk. Sochora 27, 170 00 Prague 7, www.uoou.cz.\n\n## 7. Right to object\n\nIf your data are processed on the basis of the controller’s legitimate interest, you may object to the processing at any time, in writing, at valerie.cizkova@bitemarks.cz. Processing will stop unless the controller demonstrates compelling legitimate grounds that override your rights and interests.\n\n## 8. Mandatory processing\n\nProcessing personal data in order to provide our services is a statutory requirement. Without the necessary data, we would not be able to provide the service.\n\n## 9. Contact for exercising your rights\n\nIf you wish to exercise any of the rights above or have questions about the processing of personal data, contact us:\n\n- E-mail: valerie.cizkova@bitemarks.cz\n- Address: Příčná 1892/4, 110 00 Prague\n- Phone: +420 773 515 703\n\n## 10. Effective date\n\nThis privacy policy is effective from 11 November 2025. In case of any discrepancy, the Czech version prevails."
+   },
+   {
+    "slug": "cookies",
+    "label": "Cookies",
+    "h1": "Cookie *policy*",
+    "title": "Cookie Policy | Bite Marks Media",
+    "description": "Which cookies and similar technologies bitemarksmedia.com uses and how you can change your consent.",
+    "valid": "14 December 2026",
+    "print": false,
+    "body": "Bite Marks Media s.r.o., Příčná 1892/4, 110 00 Prague, Company ID 23672161, VAT ID CZ23672161, valerie.cizkova@bitemarks.cz, +420 773 515 703.\n\n## What are cookies?\n\nCookies (and similar technologies such as browser storage) are small text files saved in your browser when you visit a website. They make the basic functions of the website work and allow third-party content to be displayed.\n\n## Which cookies do we use?\n\n### 1. Necessary\n\nThese are required for the website to work properly. They cannot be switched off and do not require your consent.\n\n| Name | Purpose | Expiry\n| bmm_cookies | Stores your cookie choice (browser storage) | 1 year\n\n### 2. External content (map and video)\n\nOn the About and Contact pages we show a Google Maps map, and some projects include a YouTube video. These services are operated by Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland) and may set their own cookies. The map is only loaded with your consent; a video only after you press play (in privacy-enhanced mode, youtube-nocookie.com).\n\n| Name | Purpose | Expiry\n| NID, AEC, SOCS and others | Google Maps cookies – map settings and security | up to 13 months\n| VISITOR_INFO1_LIVE, YSC and others | YouTube cookies – video playback | session to 6 months\n\nWe do not use analytics or advertising cookies on this website.\n\n## How to manage cookies\n\nYou can change or withdraw your consent at any time via the “Cookie settings” link in the website footer, or in your browser settings: [Google Chrome](https://support.google.com/chrome/answer/95647), [Mozilla Firefox](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop), [Safari](https://support.apple.com/guide/safari/sfri11471/mac), [Microsoft Edge](https://support.microsoft.com/microsoft-edge).\n\n## Data controller\n\nThe data controller is Bite Marks Media s.r.o., Company ID 23672161, registered office Příčná 1892/4, 110 00 Prague. Contact: valerie.cizkova@bitemarks.cz. Details on how we process personal data are in our [Privacy Policy](/gdpr/).\n\nThis policy is valid from 14 December 2026. We reserve the right to update it."
+   }
+  ],
+  "cookiebar": {
+   "title": "Cookies",
+   "more": "Cookie policy",
+   "text": "We only use the essential storage that remembers your choice. The Google map and YouTube videos, which set their own cookies, load only with your consent.",
+   "necessary": "Essential",
+   "necessary_d": "Remembers your choice. Always on.",
+   "external": "External content",
+   "external_d": "Google Maps and YouTube videos. Google sets its own cookies when they are shown.",
+   "settings": "Settings",
+   "reject": "Essential only",
+   "save": "Save choice",
+   "accept": "Accept all",
+   "footer_link": "Cookie settings",
+   "map_allow": "Show map"
+  }
+ }
 }

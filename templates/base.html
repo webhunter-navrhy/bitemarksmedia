@@ -76,11 +76,13 @@
     <p class="ftr-mark" lang="en" aria-hidden="true">Leave a {{ m.ring('mark.') }}</p>
     <div class="ftr-bottom">
       <p>© 2026 {{ c.company }} · {{ ui.legal_ico }} {{ c.ico }} · {{ ui.legal_dic }} {{ c.dic }} · {{ ui.seat }} {{ c.street }}, {{ c.zip }} {{ c.city }}</p>
-      <p>{{ ui.note }}</p>
+      <nav class="ftr-legal" aria-label="{{ t.legal.kicker }}">{% for o in t.legal.docs %}<a href="{{ m.href(o.slug ~ '/') }}">{{ o.label }}</a>{% endfor %}<button type="button" data-cookie-open>{{ t.legal.cookiebar.footer_link }}</button></nav>
+      {% if ui.note %}<p>{{ ui.note }}</p>{% endif %}
     </div>
   </div>
 </footer>
 {% block after %}{% endblock %}
+{% include '_cookiebar.html' %}
 <script>window.BMM={base:"{{ base }}",pagesV:"{{ pages_v }}",page:"{{ ui.reader_page }}"};</script>
 <script src="{{ base }}app.js?v={{ V['app.js'] }}" defer></script>
 {% block scripts %}{% endblock %}

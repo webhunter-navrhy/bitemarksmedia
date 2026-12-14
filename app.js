@@ -196,4 +196,37 @@
     b.replaceWith(f);
     f.focus();
   }));
+  /* cookies: souhlas s externím obsahem (Google Maps, YouTube); volba v localStorage bmm_cookies na 1 rok */
+  (() => {
+    const KEY = "bmm_cookies", bar = $("#cbar");
+    if (!bar) return;
+    const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && Date.now() - v.t < 365 * 864e5 ? v : null; } catch { return null; } };
+    const apply = (c) => {
+      const ext = !!(c && c.ext);
+      $$("iframe[data-src]").forEach((f) => { if (ext && !f.src) f.src = f.dataset.src; });
+      document.documentElement.classList.toggle("ext-ok", ext);
+    };
+    const set = $("#cbar-set"), extBox = $("#cbar-ext"), saveB = $('[data-cb="save"]', bar), setB = $('[data-cb="settings"]', bar);
+    const open = (withSettings) => {
+      const c = read();
+      extBox.checked = !!(c && c.ext);
+      set.hidden = !withSettings; saveB.hidden = !withSettings; setB.hidden = withSettings;
+      bar.hidden = false;
+      requestAnimationFrame(() => bar.classList.add("on"));
+    };
+    const close = () => { bar.classList.remove("on"); setTimeout(() => { bar.hidden = true; }, 400); };
+    const save = (ext) => { try { localStorage.setItem(KEY, JSON.stringify({ ext, t: Date.now(), v: 1 })); } catch {} apply({ ext }); close(); };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cb]"); if (!b) return;
+      const a = b.dataset.cb;
+      if (a === "accept") save(true);
+      else if (a === "reject") save(false);
+      else if (a === "save") save(extBox.checked);
+      else if (a === "settings") open(true);
+    });
+    document.addEventListener("click", (e) => { const o = e.target.closest("[data-cookie-open]"); if (o) { e.preventDefault(); open(true); } });
+    const c = read();
+    apply(c);
+    if (!c) setTimeout(() => open(false), 900);
+  })();
 })();
