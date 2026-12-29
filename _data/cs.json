@@ -503,27 +503,11 @@
      ]
     },
     {
-     "name": "Raynet",
-     "imgs": [
-      "car-raynet-1",
-      "car-raynet-2",
-      "car-raynet-3"
-     ]
-    },
-    {
      "name": "ARF",
      "imgs": [
       "car-arf-1",
       "car-arf-2",
       "car-arf-3"
-     ]
-    },
-    {
-     "name": "Sales Brunch",
-     "imgs": [
-      "car-brunch-1",
-      "car-brunch-2",
-      "car-brunch-3"
      ]
     }
    ]
