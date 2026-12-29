@@ -479,6 +479,14 @@
    ],
    "sets": [
     {
+     "name": "MiRoads",
+     "imgs": [
+      "img/uploads/2026-12/karusel-awc5om.webp",
+      "img/uploads/2026-12/karusel-wiouoh.webp",
+      "img/uploads/2026-12/karusel-er2y96.webp"
+     ]
+    },
+    {
      "name": "Škoda Group",
      "imgs": [
       "car-skoda-1",
